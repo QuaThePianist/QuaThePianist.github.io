@@ -2,414 +2,420 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<link rel="icon" href="img/avatar.png">
-<script>window.QUA_EMBED = true;</script>
-<style>[hidden]{display:none!important} body{margin:0} img{max-width:100%}</style>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Qua</title>
-<meta name="description" content="Scripting for 11 years. I make Discord bots and Roblox games in Luau, JavaScript and Python. Code samples, what I build, and how to reach me.">
-<meta name="theme-color" content="#6a35d0">
+<meta name="description" content="Qua: Roblox and Discord scripter and game UI designer since 2015. Luau, JavaScript and Python. Live UI examples, code samples and contact.">
+<meta name="theme-color" content="#0d0c12">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="quathepianist.github.io">
 <meta property="og:url" content="https://quathepianist.github.io/">
-<meta property="og:title" content="Qua · Scripter (11 years)">
-<meta property="og:description" content="I make Discord bots and Roblox games in Luau, JavaScript and Python. Check out my code, see what I build, and hit me up on Discord.">
-<meta property="og:image" content="https://quathepianist.github.io/img/preview.png">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Qua's portfolio: scripting for 11 years, Discord bots and Roblox games">
+<meta property="og:title" content="Qua · Scripter & UI designer">
+<meta property="og:description" content="Roblox game systems, Discord bots and game UI. Scripting since 2015 in Luau, JavaScript and Python.">
+<meta property="og:image" content="https://quathepianist.github.io/img/lobby.jpg">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Rubik:wght@800;900&family=Rubik+Wet+Paint&family=Playfair+Display:ital,wght@1,900&family=Courier+Prime:ital,wght@0,400;0,700;1,400&family=Permanent+Marker&family=Reenie+Beanie&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700;900&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap">
 <style>
-/* Layout: a scrapbook pinned to a colored wall. Paper stays paper in every era; only the wall, ink accents and tape change.
-   Hero = glitter name + torn intro scrap + sharpie'd CD. Then a taped setlist beside an annotated code printout, a notebook page, and a tear-off flyer. */
-/* SOUR era (default): lilac wall, purple ink, sticker-sheet pink + yellow star, chunky rounded sticker type */
-:root {
-  /* the wall (changes per era) */
-  --wall: #cbb7ec; --wall-ink: #22163a; --wall-muted: #5a4a7d;
-  --accent: #6a35d0; --accent-2: #ffcf3a; --on-accent: #ffffff; --hand-ink: #b8166a;
-  /* on paper (accents tuned to read on cream) */
-  --paper-accent: #6a35d0; --mark: rgba(238, 79, 151, .38);
-  /* paper never changes */
-  --paper: #f8f5ee; --paper-2: #efe8da; --ink: #1b1620; --ink-soft: #5d5563; --rule: #c6d3e8; --margin: #e57b9a;
-  --display: "Rubik", "Arial Rounded MT Bold", "Arial Black", sans-serif;
-  --display-weight: 900; --display-style: normal; --display-track: -.03em;
-  --type: "Courier Prime", "Courier New", ui-monospace, monospace;
-  --marker: "Permanent Marker", "Comic Sans MS", cursive;
-  --pen: "Reenie Beanie", "Segoe Print", "Bradley Hand", cursive;
-  color-scheme: light;
+:root{color-scheme:dark;--bg:#0d0c12;--bg2:#15141d;--bg3:#1c1b26;--line:rgba(255,255,255,.09);--ink:#f3f2f8;--mute:#a9a7b8;--dim:#75738a;--vio:#7c5cff;--vio-d:#5537e0;--vio-l:#b9a6ff;--coral:#ff7a59;--green:#35d07f;--gold:#ffc94a;--blue:#4aa8ff;--red:#ff5a5f;--d:"Unbounded","Arial Black",sans-serif;--t:"Inter",system-ui,sans-serif;--m:"JetBrains Mono",ui-monospace,monospace}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+svg{fill:currentColor}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 var(--t);overflow-x:clip;-webkit-font-smoothing:antialiased}
+body.locked{overflow:hidden}
+a{color:inherit}
+button{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--vio-l);outline-offset:3px}
+.wrap{max-width:1240px;margin:0 auto;padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+h1,h2,h3{font-family:var(--d);letter-spacing:-.02em;line-height:1.05;margin:0}
+h2{font-size:clamp(28px,4vw,44px);font-weight:700}
+.lead{color:var(--mute);font-size:17px;max-width:60ch;margin:14px 0 0}
+section{padding-block:clamp(56px,8vw,112px)}
+.btn{display:inline-flex;align-items:center;gap:8px;font:600 15px/1 var(--t);padding:14px 20px;border-radius:12px;border:1px solid transparent;background:var(--vio);color:#fff;text-decoration:none;cursor:pointer;transition:background .2s,translate .15s}
+.btn:hover{background:#8d72ff;translate:0 -1px}
+.btn.ghost{background:transparent;border-color:var(--line);color:var(--ink)}
+.btn.ghost:hover{background:var(--bg3)}
+
+.nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:40;background:color-mix(in srgb,var(--bg) 82%,transparent);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:41}
+.nav .wrap{display:flex;align-items:center;gap:24px;height:64px}
+.logo{font:900 20px/1 var(--d);letter-spacing:-.03em;text-decoration:none;display:flex;align-items:center;gap:10px}
+.logo img{width:30px;height:30px;border-radius:50%;object-fit:cover;background:var(--bg3)}
+.intro-pfp{display:block;width:clamp(88px,11vw,136px);height:clamp(88px,11vw,136px);border-radius:50%;object-fit:cover;margin:0 auto 24px;border:3px solid rgba(255,255,255,.85);box-shadow:0 0 0 7px rgba(124,92,255,.3),0 20px 60px rgba(124,92,255,.45);opacity:0;scale:.75;transition:opacity .7s,scale .9s cubic-bezier(.2,.8,.2,1)}
+.sc.on .intro-pfp{opacity:1;scale:1}
+.nav nav{display:flex;gap:22px;margin-left:auto;font-size:14px;font-weight:500;color:var(--mute)}
+.nav nav a{text-decoration:none}
+.nav nav a:hover{color:var(--ink)}
+.nav .btn{padding:10px 14px;font-size:14px}
+
+.hero{padding-block:clamp(36px,5vw,64px) clamp(40px,6vw,80px)}
+.hero-shot{margin:0;max-width:1040px;margin-inline:auto}
+.hero-top{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:24px 56px;align-items:end;margin-bottom:clamp(28px,4vw,44px)}
+.hero h1{font-size:clamp(32px,4.3vw,54px);font-weight:900}
+.hero h1 span{color:var(--vio-l)}
+.hero-side p{color:var(--mute);margin:0 0 20px;font-size:17px}
+.acts{display:flex;gap:10px;flex-wrap:wrap}
+.stats{display:flex;gap:28px;margin-top:24px;flex-wrap:wrap}
+.stats div{display:grid}
+.stats b{font:700 26px/1.1 var(--d)}
+.stats span{font-size:13px;color:var(--dim)}
+
+.frame{container-type:inline-size;position:relative;border-radius:18px;overflow:hidden;border:1px solid var(--line);background:#120f22;box-shadow:0 30px 60px -30px rgba(0,0,0,.8)}
+
+.svc{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:40px;border-top:1px solid var(--line)}
+.svc>div{padding:28px 28px 8px 0}
+.svc>div+div{padding-left:28px;border-left:1px solid var(--line)}
+.svc h3{font-size:20px;font-weight:700;display:flex;gap:10px;align-items:center}
+.svc h3 i{width:30px;height:30px;border-radius:8px;display:grid;place-items:center;font-style:normal;background:var(--bg3)}
+.svc h3 svg{width:17px;height:17px;fill:var(--vio-l)}
+.svc ul{list-style:none;padding:0;margin:18px 0 0;display:grid;gap:12px}
+.svc li b{display:block;font-weight:600}
+.svc li span{color:var(--mute);font-size:15px}
+
+.show{background:var(--bg2);border-block:1px solid var(--line)}
+.show-grid{display:grid;grid-template-columns:270px minmax(0,1fr);gap:28px;margin-top:40px;align-items:start}
+.rail{display:grid;gap:6px}
+.rail button{text-align:left;border:1px solid transparent;background:transparent;border-radius:12px;padding:12px 14px;cursor:pointer;display:grid;gap:2px}
+.rail button b{font-weight:600;font-size:15px}
+.rail button span{font-size:13px;color:var(--dim)}
+.rail button:hover{background:var(--bg3)}
+.rail button[aria-selected=true]{background:var(--bg3);border-color:var(--line);box-shadow:inset 3px 0 0 var(--vio)}
+.panel-note{margin:14px 2px 0;font-size:15px;color:var(--mute);max-width:72ch}
+.bts{margin-top:56px}
+.bts h3{font-size:22px;font-weight:700}
+.bts-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;margin-top:18px}
+.bts figure{margin:0}
+.bts img{display:block;width:100%;height:auto;border-radius:14px;border:1px solid var(--line)}
+.bts figcaption{margin-top:10px;font-size:14px;color:var(--mute)}
+@media (max-width:760px){.bts-grid{grid-template-columns:minmax(0,1fr)}}
+.credit{margin:28px 0 0;font-size:13px;color:var(--dim)}
+.shot{display:block;width:100%;height:auto;aspect-ratio:1127/753;object-fit:cover;background:#1b1530}
+.shot.fit{object-fit:contain;background:#070a08}
+
+.code-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:16px;margin-top:40px}
+.ctabs{display:flex;gap:6px;overflow-x:auto;padding-bottom:2px}
+.ctab{flex:none;border:1px solid var(--line);background:transparent;border-radius:10px;padding:9px 13px;cursor:pointer;font:500 14px/1 var(--t);color:var(--mute);display:flex;gap:8px;align-items:center}
+.ctab i{font:600 11px/1 var(--m);font-style:normal;padding:3px 5px;border-radius:4px;background:var(--bg3);color:var(--vio-l)}
+.ctab[aria-selected=true]{background:var(--bg3);color:var(--ink);border-color:rgba(255,255,255,.18)}
+.editor{border:1px solid var(--line);border-radius:16px;background:#0f0e16;overflow:hidden}
+.ed-h{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding:12px 18px;border-bottom:1px solid var(--line);font-size:13px;color:var(--dim)}
+.ed-h b{font:600 13px var(--m);color:var(--ink)}
+.dots{display:flex;gap:6px;margin-right:6px}
+.dots i{width:10px;height:10px;border-radius:50%;background:#2b2a37}
+.lines{overflow-x:auto;padding:14px 0}
+.ln{display:grid;grid-template-columns:3.2em max-content minmax(14em,1fr);column-gap:18px;font:13.5px/1.75 var(--m);padding-right:18px}
+.ln .no{color:#4b4a5c;text-align:right;user-select:none}
+.ln code{font:inherit;white-space:pre;tab-size:4;color:#e6e4f0}
+.ln.noted{background:rgba(124,92,255,.08)}
+.ln .why{font:500 13px/1.75 var(--t);color:var(--coral);white-space:nowrap}
+.ln .why::before{content:"← "}
+.kw{color:#c4a7ff}.str{color:#9fe3b4}.cm{color:#6c6a80;font-style:italic}.num{color:#ffb38a}
+.ed-body{display:grid;grid-template-columns:minmax(0,1fr)}
+.ed-body.has-media{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr)}
+.ed-media{margin:0;padding:16px;border-left:1px solid var(--line);display:flex;flex-direction:column;gap:10px}
+.ed-media video{display:block;width:100%;height:auto;aspect-ratio:960/644;border-radius:10px;background:#000}
+.ed-media figcaption{font-size:13px;line-height:1.5;color:var(--dim)}
+.ctab .rec{width:7px;height:7px;border-radius:50%;background:var(--coral)}
+@media (max-width:900px){.ed-body.has-media{grid-template-columns:minmax(0,1fr)}.ed-media{border-left:0;border-top:1px solid var(--line)}}
+.ed-f{padding:14px 18px;border-top:1px solid var(--line);font-size:14px;color:var(--mute)}
+
+.about{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:56px;align-items:start}
+.about p{color:var(--mute);font-size:17px;max-width:60ch}
+.about p:first-of-type{margin-top:20px}
+.steps{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 28px;margin-top:32px}
+.steps div{border-top:1px solid var(--line);padding-top:14px}
+.steps b{display:block;font-weight:600}
+.steps span{color:var(--mute);font-size:15px}
+.card{border:1px solid var(--line);border-radius:20px;background:var(--bg2);overflow:hidden}
+.card-top{height:150px;background:#1b2a2c;position:relative}
+.card-top img{display:block;width:100%;height:100%;object-fit:cover}
+.card-b{padding:0 24px 24px;margin-top:-52px;position:relative}
+.card-b img{width:104px;height:104px;border-radius:50%;border:4px solid var(--bg2);object-fit:cover;background:var(--bg3);display:block}
+.card h3{font-size:24px;margin-top:14px}
+.card .role{color:var(--mute);font-size:15px}
+.card dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px 20px;margin:20px 0 0;font-size:15px}
+.card dt{color:var(--dim)}
+.card dd{margin:0;text-align:right;font-weight:500;overflow-wrap:anywhere}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:18px}
+.chips span{font-size:13px;padding:5px 10px;border-radius:99px;background:var(--bg3);color:var(--mute)}
+
+.cta{background:var(--vio);color:#fff}
+.cta .wrap{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:32px;align-items:center}
+.cta h2{font-size:clamp(30px,4.4vw,52px);font-weight:900}
+.cta p{margin:14px 0 0;font-size:17px;color:#e9e4ff;max-width:46ch}
+.handle{background:#fff;color:#16132a;border-radius:16px;padding:20px;display:grid;gap:12px}
+.handle small{font-size:13px;color:#5c5873;font-weight:600}
+.handle code{font:600 clamp(15px,1.8vw,19px)/1.3 var(--m);overflow-wrap:anywhere;user-select:all}
+.handle .btn{background:#16132a;justify-content:center}
+.handle .btn:hover{background:#2b2742}
+footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding-block:28px calc(28px + env(safe-area-inset-bottom,0px));font-size:14px;color:var(--dim)}
+footer button{background:none;border:1px solid var(--line);border-radius:10px;padding:8px 12px;cursor:pointer;color:var(--mute);font-size:14px}
+
+.toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom,0px));translate:-50% 150%;opacity:0;z-index:60;background:#fff;color:#16132a;font-weight:600;font-size:15px;padding:12px 18px;border-radius:12px;transition:translate .3s,opacity .3s;max-width:calc(100% - 32px)}
+.toast.show{translate:-50% 0;opacity:1}
+
+.intro{position:fixed;inset:0;z-index:100;background:#050409;display:grid;place-items:center;overflow:hidden;color:#fff;transition:opacity .7s}
+.intro.out{opacity:0;pointer-events:none}
+.lb{position:absolute;left:0;right:0;height:12vh;background:#000;z-index:3;transition:translate 1s cubic-bezier(.7,0,.3,1)}
+.lb.t{top:0}.lb.b{bottom:0}
+.intro.out .lb.t{translate:0 -100%}.intro.out .lb.b{translate:0 100%}
+.glow{position:absolute;width:70vmax;height:70vmax;border-radius:50%;background:radial-gradient(circle,rgba(124,92,255,.32),transparent 60%);animation:breathe 6s ease-in-out infinite}
+.sc{position:absolute;inset:0;display:grid;place-items:center;align-content:center;text-align:center;padding:0 24px;opacity:0;transition:opacity .6s}
+.sc.on{opacity:1}
+.sc .q{font:900 clamp(72px,16vw,200px)/.9 var(--d);letter-spacing:-.04em;display:flex;justify-content:center}
+.sc .q span{display:inline-block;opacity:0;translate:0 .3em;filter:blur(8px);transition:opacity .7s,translate .7s cubic-bezier(.2,.8,.2,1),filter .7s}
+.sc.on .q span{opacity:1;translate:0 0;filter:blur(0)}
+.sc.on .q span:nth-child(2){transition-delay:.12s}.sc.on .q span:nth-child(3){transition-delay:.24s}
+.pres{font:500 clamp(13px,1.6vw,18px)/1 var(--t);letter-spacing:.6em;margin-top:22px;color:#c9c2ea;opacity:0;transition:opacity .8s .7s,letter-spacing 1.6s .7s}
+.sc.on .pres{opacity:1;letter-spacing:.9em}
+.sc p{font:700 clamp(24px,4.4vw,54px)/1.15 var(--d);margin:0;letter-spacing:-.02em;max-width:18ch}
+.sc p span{display:inline-block;opacity:0;translate:0 .4em;transition:opacity .5s,translate .5s}
+.sc.on p span{opacity:1;translate:0 0}
+.sc.on p span:nth-child(2){transition-delay:.45s}.sc.on p span:nth-child(3){transition-delay:.9s}
+.sc p em{font-style:normal;color:var(--vio-l)}
+.title-card .q{font-size:clamp(80px,18vw,230px);padding-inline:.1em;background:linear-gradient(100deg,#fff 40%,#d9ceff 50%,#fff 60%);background-size:250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:sweep 2.2s ease-in-out forwards}
+.title-card .q span,.sc.on.title-card .q span{color:transparent;opacity:1;translate:none;filter:none;transition:none}
+.title-card small{display:block;margin-top:18px;font:600 clamp(14px,1.8vw,20px)/1 var(--t);color:#c9c2ea}
+.skip{position:absolute;right:max(20px,env(safe-area-inset-right,0px));bottom:calc(12vh + 18px);z-index:4;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);border-radius:99px;padding:9px 16px;font-size:14px;cursor:pointer;color:#fff}
+.skip:hover{background:rgba(255,255,255,.2)}
+.prog{position:absolute;left:0;bottom:12vh;height:2px;background:var(--vio);z-index:4;width:0}
+.intro.run .prog{animation:prog var(--len) linear forwards}
+@keyframes prog{to{width:100%}}
+@keyframes breathe{50%{scale:1.15;opacity:.7}}
+@keyframes sweep{from{background-position:120% 0}to{background-position:-20% 0}}
+
+@media (max-width:900px){
+ .hero-top,.about,.cta .wrap{grid-template-columns:minmax(0,1fr)}
+ .show-grid{grid-template-columns:minmax(0,1fr)}
+ .rail{display:flex;overflow-x:auto;gap:6px;scroll-snap-type:x mandatory;padding-bottom:4px}
+ .rail button{flex:none;scroll-snap-align:start;border-color:var(--line)}
+ .rail button span{display:none}
+ .rail button[aria-selected=true]{box-shadow:inset 0 -3px 0 var(--vio)}
+ .nav nav{display:none}
+ .nav .btn{margin-left:auto}
 }
-/* GUTS era: deep purple floor, blood-red + lilac, loud dripping rock lettering */
-:root[data-palette="guts"] {
-  --wall: #2b0f4a; --wall-ink: #f4eaff; --wall-muted: #b9a2d8;
-  --accent: #ff2b48; --accent-2: #b98cff; --on-accent: #ffffff; --hand-ink: #ff7a8e;
-  --paper-accent: #b5122b; --mark: rgba(255, 43, 72, .28);
-  --display: "Rubik Wet Paint", "Impact", "Arial Black", sans-serif;
-  --display-weight: 400; --display-style: normal; --display-track: 0em;
-  color-scheme: dark;
+@media (max-width:760px){
+ .svc{grid-template-columns:minmax(0,1fr)}
+ .svc>div+div{padding-left:0;border-left:0;border-top:1px solid var(--line)}
+ .ln{grid-template-columns:2.6em max-content}
+ .ln .why{grid-column:2;white-space:normal;margin-bottom:6px}
+ .ln .why::before{content:"↑ "}
+ .steps{grid-template-columns:minmax(0,1fr)}
 }
-/* you seem pretty sad for a girl so in love: blush pink, cherry ink, black-heel accents, romantic italic serif */
-:root[data-palette="prettysad"] {
-  --wall: #f7cfdb; --wall-ink: #2b1018; --wall-muted: #8c4a5e;
-  --accent: #d93d78; --accent-2: #1d1418; --on-accent: #ffffff; --hand-ink: #c2185b;
-  --paper-accent: #c2185b; --mark: rgba(217, 61, 120, .30);
-  --display: "Playfair Display", "Didot", "Georgia", serif;
-  --display-weight: 900; --display-style: italic; --display-track: -.02em;
-  color-scheme: light;
-}
-
-* { box-sizing: border-box; }
-html { scroll-behavior: smooth; }
-body { background: var(--wall); color: var(--wall-ink); font: 400 1rem/1.6 var(--type); transition: background-color .5s, color .5s; overflow-x: hidden; }
-body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 10; background: var(--wall); }
-a { color: inherit; }
-button { font: inherit; color: inherit; }
-:focus-visible { outline: 3px dashed var(--accent-2); outline-offset: 4px; }
-.wrap { max-width: 1140px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
-
-.grain { position: fixed; inset: 0; pointer-events: none; z-index: 1; opacity: .10; mix-blend-mode: multiply;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); }
-:root[data-palette="guts"] .grain { mix-blend-mode: screen; opacity: .07; }
-/* every display headline follows the era's typeface */
-.mark, .name, .title, .flyer h2 { font-family: var(--display) !important; font-weight: var(--display-weight) !important; font-style: var(--display-style); letter-spacing: var(--display-track); font-synthesis: none; }
-#fx { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 0; }
-main, header, footer { position: relative; z-index: 2; }
-
-/* shared paper bits */
-.paper { background: var(--paper); color: var(--ink); position: relative; }
-.lift { filter: drop-shadow(0 1px 1px rgba(0,0,0,.18)) drop-shadow(0 10px 14px rgba(0,0,0,.16)); }
-.tape { position: absolute; width: 112px; height: 30px; z-index: 3; pointer-events: none;
-  background: repeating-linear-gradient(-45deg, var(--mark) 0 7px, rgba(255,255,255,.55) 7px 14px);
-  clip-path: polygon(3% 0, 97% 0, 100% 18%, 97% 36%, 100% 54%, 97% 72%, 100% 90%, 97% 100%, 3% 100%, 0 82%, 3% 64%, 0 46%, 3% 28%, 0 10%);
-  opacity: .9; }
-.pen { font-family: var(--pen); color: var(--hand-ink); line-height: 1; }
-.scrawl path { fill: none; stroke: var(--hand-ink); stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
-.draw path { stroke-dasharray: 400; stroke-dashoffset: 400; animation: draw 1.1s ease-out forwards; }
-.label { font: 700 .72rem/1 var(--type); letter-spacing: .16em; text-transform: uppercase; }
-
-/* header */
-.top .wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; padding-block: 20px 0; }
-.mark { font: 900 1.5rem/1 var(--display); font-stretch: 125%; text-decoration: none; letter-spacing: -.02em; }
-.eras { display: flex; align-items: center; gap: 4px; position: relative; }
-.eras .hint { position: absolute; right: 100%; top: 50%; translate: -10px -50%; font-size: 1.6rem; white-space: nowrap; }
-.era { border: 0; background: none; cursor: pointer; padding: 8px 10px; display: flex; align-items: center; gap: 8px; position: relative; font: 400 .9rem/1 var(--type); color: var(--wall-muted); }
-.era i { width: 16px; height: 20px; display: block; border: 1.5px solid currentColor; rotate: -4deg; }
-.era:nth-child(3) i { rotate: 3deg; }
-.era[aria-pressed="true"] { color: var(--wall-ink); }
-.era svg { position: absolute; inset: -4px -6px; width: calc(100% + 12px); height: calc(100% + 8px); opacity: 0; overflow: visible; }
-.era[aria-pressed="true"] svg { opacity: 1; }
-.era svg path { fill: none; stroke: var(--hand-ink); stroke-width: 2; stroke-linecap: round; stroke-dasharray: 300; stroke-dashoffset: 300; }
-.era[aria-pressed="true"] svg path { animation: draw .6s ease-out forwards; }
-
-/* hero */
-.hero .wrap { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, .75fr); gap: 32px 48px; align-items: center; padding-block: 48px 72px; }
-.hey { font-size: clamp(2.2rem, 5vw, 3.2rem); display: block; rotate: -5deg; translate: 6px 18px; position: relative; z-index: 2; }
-.name { font: 900 clamp(5.5rem, 17vw, 12.5rem)/.8 var(--display); font-stretch: 125%; letter-spacing: -.04em; margin: 0; color: var(--accent); }
-.has-glitter .name { background-image: var(--glitter); background-size: 160px; -webkit-background-clip: text; background-clip: text; color: transparent; animation: shimmer 14s linear infinite; }
-.name-shadow { position: relative; display: inline-block; }
-.name-shadow .name { display: inline-block; filter: drop-shadow(6px 6px 0 var(--wall-ink)); }
-
-.intro-wrap { margin-top: -10px; width: min(520px, 100%); rotate: -1.2deg; animation: place .7s .15s cubic-bezier(.2,1.2,.4,1) both; }
-.intro { padding: 30px 28px 26px; background: var(--paper); }
-.intro p { margin: 0 0 12px; font-size: 1.05rem; }
-.intro p:last-of-type { margin-bottom: 20px; }
-.intro .tape { top: -12px; left: 34%; rotate: -4deg; }
-mark { background: linear-gradient(100deg, transparent 2%, var(--mark) 4% 96%, transparent 98%); color: inherit; padding: 0 2px; }
-.acts { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
-.btn { font: 700 .95rem/1 var(--type); padding: 13px 16px; border: 2px solid var(--ink); background: var(--ink); color: var(--paper); cursor: pointer; text-decoration: none; display: inline-flex; gap: 8px; align-items: center; transition: translate .15s, background .2s; }
-.btn:hover { translate: 0 -2px; }
-.btn.alt { background: transparent; color: var(--ink); }
-
-/* CD */
-.cd-zone { position: relative; justify-self: center; width: min(360px, 82vw); animation: place .8s .3s cubic-bezier(.2,1.2,.4,1) both; }
-.cd-wrap { position: relative; aspect-ratio: 1; max-width: 100%; rotate: 8deg; }
-.cd, .cd-shine { position: absolute; inset: 0; border-radius: 50%;
-  -webkit-mask: radial-gradient(circle, transparent 0 7.5%, #000 7.8%); mask: radial-gradient(circle, transparent 0 7.5%, #000 7.8%); }
-.cd { background:
-    radial-gradient(circle, transparent 0 15%, rgba(255,255,255,.85) 15.2% 16%, #cfd0d8 16.2% 21%, transparent 21.2%),
-    repeating-radial-gradient(circle, #ecedf2 0 1px, #e2e3ea 1px 3px);
-  box-shadow: 0 14px 30px rgba(0,0,0,.28); animation: spin 40s linear infinite; }
-.cd-shine { pointer-events: none; opacity: .6; mix-blend-mode: multiply;
-  background: conic-gradient(from 200deg, transparent, #b9f0ff 8%, #f6c9ff 14%, transparent 22%, transparent 48%, #fff0b5 56%, #c4ffd9 62%, #ffc8de 68%, transparent 76%); }
-.cd-text { position: absolute; inset: 0; font-family: var(--pen); color: #1b1a3a; }
-.cd-text b { position: absolute; top: 22%; left: 50%; translate: -50% 0; rotate: -8deg; font-size: clamp(2.4rem, 7vw, 3.1rem); font-weight: 400; white-space: nowrap; }
-.cd-text span { position: absolute; bottom: 22%; left: 50%; translate: -50% 0; rotate: 4deg; font-size: clamp(1.4rem, 4vw, 1.8rem); white-space: nowrap; }
-.cd-text em { position: absolute; top: 46%; right: 12%; font-style: normal; font-size: 1.3rem; rotate: 80deg; color: #8a1f4a; }
-.cd-zone .tape.t1 { top: 2%; left: -4%; rotate: -38deg; }
-.cd-zone .tape.t2 { bottom: 6%; right: -6%; rotate: -30deg; width: 90px; }
-.cd-zone .pen.note { position: absolute; right: -2%; bottom: -50px; font-size: 1.7rem; rotate: -3deg; }
-.polaroid { position: absolute; left: -6%; bottom: -10%; width: 46%; margin: 0; background: #fff; padding: 7px 7px 32px; rotate: -9deg; z-index: 4; box-shadow: 0 2px 2px rgba(0,0,0,.15), 0 12px 22px rgba(0,0,0,.25); animation: place .8s .5s cubic-bezier(.2,1.2,.4,1) both; transition: rotate .3s; }
-.polaroid:hover { rotate: -3deg; }
-.polaroid img { display: block; width: 100%; aspect-ratio: 1; object-fit: cover; background: #222; }
-.polaroid figcaption { position: absolute; left: 0; right: 0; bottom: 5px; text-align: center; font: 400 1.35rem/1 var(--pen); color: #1b1a3a; }
-.polaroid .tape { top: -12px; left: 50%; translate: -50% 0; width: 70px; height: 24px; rotate: 4deg; }
-
-/* section titles: cut-out label on the wall */
-.chunk { margin-top: 40px; }
-.title { display: inline-block; font: 900 clamp(2rem, 5vw, 3.2rem)/1 var(--display); font-stretch: 62%; text-transform: uppercase; letter-spacing: .01em; padding: 8px 14px 6px; background: var(--wall-ink); color: var(--wall); rotate: -1.5deg; margin: 0 0 6px; }
-.title + .pen { display: block; font-size: 1.7rem; margin: 2px 0 28px 10px; }
-
-/* setlist + code */
-.work { display: grid; grid-template-columns: minmax(0, 380px) minmax(0, 1fr); gap: 48px; align-items: start; }
-.setlist { padding: 44px 26px 28px; rotate: -1.5deg; background: #fff; }
-.setlist .pin { position: absolute; top: -18px; left: 50%; translate: -50% 0; width: 70px; rotate: 8deg; z-index: 3; }
-.setlist h3 { font: 400 1.9rem/1 var(--marker); margin: 0; text-align: center; letter-spacing: .02em; }
-.setlist .sub { text-align: center; color: var(--ink-soft); font-size: .8rem; margin: 6px 0 22px; letter-spacing: .1em; text-transform: uppercase; }
-.setlist ol { list-style: none; margin: 0; padding: 0; display: grid; gap: 9px; }
-.setlist li { font: 400 1.32rem/1.15 var(--marker); text-transform: uppercase; position: relative; }
-.setlist li small { display: block; font: 400 1.35rem/1 var(--pen); text-transform: none; color: var(--paper-accent); margin-top: 1px; }
-.setlist li.split { font: 700 .75rem/1 var(--type); letter-spacing: .3em; color: var(--ink-soft); text-align: center; padding-block: 10px 4px; border-top: 2px solid var(--ink); margin-top: 6px; }
-.setlist li.encore { margin-top: 12px; text-align: center; font-size: 1.15rem; }
-.setlist li.encore span { display: inline-block; border: 3px solid var(--paper-accent); border-radius: 50% 46% 52% 44%; padding: 8px 16px; rotate: -2deg; }
-.setlist li .strike { position: relative; }
-.setlist li .strike::after { content: ""; position: absolute; left: -4px; right: -4px; top: 52%; height: 3px; background: var(--paper-accent); rotate: -2deg; border-radius: 2px; }
-.setlist li.done { color: var(--ink-soft); }
-
-.printout { padding: 26px 0 22px; rotate: .6deg; background: var(--paper); }
-.printout .tape { top: -14px; right: 18%; rotate: 3deg; }
-.printout header { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; padding: 0 24px 14px; border-bottom: 1px dashed #b8b0a0; margin-bottom: 14px; color: var(--ink-soft); font-size: .82rem; }
-.lines { overflow-x: auto; padding: 0 24px; }
-.ln { display: grid; grid-template-columns: 2.6ch max-content minmax(150px, 1fr); column-gap: 14px; align-items: baseline; font-size: .9rem; line-height: 1.75; }
-.ln .no { color: #aaa194; text-align: right; font-variant-numeric: tabular-nums; user-select: none; }
-.ln code { font: inherit; white-space: pre; }
-.ln .why { font: 400 1.35rem/1 var(--pen); color: var(--hand-ink); padding-left: 10px; position: relative; white-space: nowrap; }
-.ln .why::before { content: "←"; font-family: var(--type); font-size: .8rem; margin-right: 6px; color: var(--hand-ink); }
-.kw { font-weight: 700; }
-.str { color: var(--paper-accent); }
-.cm { color: #8c8577; font-style: italic; }
-.printout footer { padding: 14px 24px 0; font: 400 1.5rem/1.1 var(--pen); color: var(--hand-ink); }
-/* code binder: index tabs over the printout */
-.binder { min-width: 0; rotate: .6deg; }
-.binder .printout { rotate: 0deg; }
-.binder-hint { display: block; font-size: 1.6rem; margin: 0 0 6px 8px; rotate: -1.5deg; }
-.binder-tabs { display: flex; gap: 4px; flex-wrap: wrap; padding-left: 14px; position: relative; z-index: 1; }
-.ctab { border: 0; padding: 10px 13px 14px; margin-bottom: -6px; border-radius: 9px 9px 0 0; cursor: pointer; background: var(--paper-2); color: var(--ink-soft); font: 700 .8rem/1 var(--type); translate: 0 5px; transition: translate .15s, background .2s; }
-.ctab:hover { translate: 0 1px; }
-.ctab[aria-selected="true"] { background: var(--paper); color: var(--ink); translate: 0 0; }
-.ctab .lang { font-size: .62rem; letter-spacing: .12em; text-transform: uppercase; color: var(--paper-accent); margin-right: 7px; }
-.ln.noted code { background: linear-gradient(transparent 58%, var(--mark) 58% 92%, transparent 92%); }
-.printout.flip { animation: flip .35s cubic-bezier(.2,1.2,.4,1); }
-@keyframes flip { from { translate: 0 10px; rotate: -.8deg; } to { translate: 0 0; rotate: 0deg; } }
-
-/* notebook + license */
-.about { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 360px); gap: 56px; align-items: center; }
-.notebook { padding: 40px 32px 34px 72px; rotate: -.6deg; line-height: 34px;
-  background:
-    linear-gradient(90deg, transparent 54px, var(--margin) 54px 56px, transparent 56px),
-    repeating-linear-gradient(transparent 0 33px, var(--rule) 33px 34px) 0 6px,
-    var(--paper); }
-.notebook::before { content: ""; position: absolute; left: 18px; top: 24px; bottom: 24px; width: 14px;
-  background: radial-gradient(circle, var(--wall) 0 5px, transparent 5.5px) 0 0 / 14px 68px repeat-y; }
-.notebook p { margin: 0 0 34px; max-width: 58ch; }
-.notebook p:last-child { margin: 0; }
-.notebook .pen { font-size: 1.9rem; }
-.license { width: 100%; max-width: 360px; justify-self: center; padding: 16px 18px; display: flex; flex-direction: column; gap: 12px; rotate: 4deg; border-radius: 14px; background: linear-gradient(135deg, #fbf8f2, #e9e2f2); color: var(--ink); overflow: hidden; transition: rotate .3s; }
-.license:hover { rotate: 0deg; }
-.license::after { content: ""; position: absolute; inset: 0; pointer-events: none; mix-blend-mode: overlay;
-  background: linear-gradient(115deg, transparent 30%, rgba(255,255,255,.7) 44%, rgba(255,140,200,.45) 50%, rgba(140,200,255,.45) 54%, transparent 68%);
-  background-size: 260% 100%; animation: holo 5s ease-in-out infinite; }
-.lic-top { display: flex; justify-content: space-between; gap: 8px; color: var(--paper-accent); }
-.lic-body { display: flex; gap: 14px; }
-.lic-photo { width: 84px; flex: none; aspect-ratio: 3 / 4; border-radius: 8px; background: var(--ink); overflow: hidden; }
-.lic-photo img { width: 100%; height: 100%; object-fit: cover; display: block; filter: saturate(.85) contrast(1.05); }
-.license dl { margin: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 8px 12px; align-content: start; flex: 1; min-width: 0; }
-.license dt { font: 700 .58rem/1 var(--type); letter-spacing: .14em; text-transform: uppercase; color: var(--ink-soft); }
-.license dd { margin: 3px 0 0; font: 700 .9rem/1.15 var(--type); }
-.lic-sig { font: 400 1.9rem/1 var(--pen); color: #1b1a3a; border-top: 1px solid #c8c0d4; padding-top: 6px; }
-.license-wrap { position: relative; justify-self: center; width: 100%; max-width: 360px; }
-.license-wrap .tape { top: -10px; left: 12%; rotate: -10deg; width: 84px; }
-
-/* flyer */
-.flyer-wrap { max-width: 680px; margin: 0 auto; rotate: .8deg; }
-.flyer { padding: 40px clamp(20px, 5vw, 48px) 0; background: #fff; text-align: center; }
-.flyer .tape.a { top: -12px; left: -18px; rotate: -32deg; }
-.flyer .tape.b { top: -12px; right: -18px; rotate: 32deg; }
-.flyer h2 { font: 900 clamp(2.6rem, 9vw, 5.2rem)/.9 var(--display); font-stretch: 62%; text-transform: uppercase; margin: 0; letter-spacing: -.01em; }
-.flyer h2 span { color: var(--paper-accent); }
-.flyer p { max-width: 42ch; margin: 18px auto; }
-.handle { display: inline-flex; gap: 8px; align-items: stretch; flex-wrap: wrap; justify-content: center; margin-bottom: 30px; max-width: 100%; }
-.handle code { font: 700 clamp(.9rem, 2.6vw, 1.1rem)/1.2 var(--type); border: 2px dashed var(--ink); padding: 12px 14px; user-select: all; word-break: break-all; min-width: 0; }
-.tabs { display: flex; border-top: 2px dashed #9a9288; margin-inline: calc(-1 * clamp(20px, 5vw, 48px)); }
-.tab { flex: 1; min-width: 0; border: 0; border-right: 2px dashed #b3aca2; background: #fff; color: var(--ink); cursor: pointer; padding: 14px 0; height: 230px; writing-mode: vertical-rl; rotate: 180deg; font: 400 .74rem/1 var(--type); white-space: nowrap; transition: translate .5s ease-in, rotate .5s ease-in, opacity .5s; }
-.tab:first-child { border-right: 0; }
-.tab b { font-weight: 700; }
-.tab:hover { background: var(--paper); }
-.tab.gone { translate: 0 60px; rotate: 196deg; opacity: 0; pointer-events: none; }
-
-footer .wrap { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; padding-block: 64px 110px; color: var(--wall-muted); font-size: .85rem; }
-
-/* now playing sticker */
-.np { position: fixed; left: max(16px, env(safe-area-inset-left, 0px)); bottom: calc(16px + env(safe-area-inset-bottom, 0px)); z-index: 25; display: flex; gap: 12px; align-items: center; padding: 10px 16px 10px 10px; background: var(--paper); color: var(--ink); text-decoration: none; rotate: -2deg; max-width: calc(100% - 32px); box-shadow: 0 2px 2px rgba(0,0,0,.15), 0 10px 20px rgba(0,0,0,.25); transition: rotate .2s; }
-.np:hover { rotate: 0deg; }
-.np-disc { width: 44px; height: 44px; border-radius: 50%; flex: none; background: radial-gradient(circle, var(--paper) 0 4px, var(--accent) 4.5px 12px, #111 12.5px 100%); animation: spin 3s linear infinite; }
-.np-txt { display: grid; gap: 3px; min-width: 0; }
-.np-txt small { color: var(--paper-accent); font-size: .62rem; }
-.np-txt b { font: 400 1.55rem/1 var(--pen); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.np-txt em { font-style: normal; font-size: .74rem; color: var(--ink-soft); }
-.np-disc { animation-play-state: paused; }
-.np.playing .np-disc { animation-play-state: running; }
-/* hidden YouTube player: audio only */
-.yt-hidden { position: fixed; left: -9999px; top: 0; width: 200px; height: 200px; overflow: hidden; pointer-events: none; }
-/* sound settings tab on the right edge */
-.sound { position: fixed; right: 0; top: 50%; translate: 0 -50%; z-index: 26; display: flex; flex-direction: row-reverse; align-items: center; gap: 0; padding-right: env(safe-area-inset-right, 0px); }
-.sound-tab { writing-mode: vertical-rl; rotate: 180deg; background: var(--wall-ink); color: var(--wall); border: 0; padding: 16px 9px; font: 700 .74rem/1 var(--type); letter-spacing: .22em; text-transform: uppercase; cursor: pointer; }
-.sound-panel { width: 240px; padding: 18px 18px 16px; display: grid; gap: 14px; rotate: -1deg; margin-right: 8px; box-shadow: 0 2px 2px rgba(0,0,0,.15), 0 12px 24px rgba(0,0,0,.25); }
-.sound-panel .label { color: var(--paper-accent); }
-.switch { display: flex; gap: 10px; align-items: center; cursor: pointer; font-weight: 700; }
-.switch input { appearance: none; -webkit-appearance: none; width: 42px; height: 24px; margin: 0; flex: none; border-radius: 999px; background: #cfc8bd; position: relative; cursor: pointer; transition: background .2s; }
-.switch input::after { content: ""; position: absolute; top: 3px; left: 3px; width: 18px; height: 18px; border-radius: 50%; background: #fff; transition: translate .2s; box-shadow: 0 1px 2px rgba(0,0,0,.3); }
-.switch input:checked { background: var(--paper-accent); }
-.switch input:checked::after { translate: 18px 0; }
-.vol { display: grid; gap: 6px; font-size: .85rem; }
-.vol input { width: 100%; accent-color: var(--paper-accent); }
-.sound-panel .pen { font-size: 1.3rem; margin: 0; color: var(--paper-accent); }
-.np.pop { animation: np-pop .55s cubic-bezier(.3,1.5,.5,1); }
-@keyframes np-pop { from { translate: 0 140%; } to { translate: 0 0; } }
-
-.toast { position: fixed; left: 50%; bottom: calc(96px + env(safe-area-inset-bottom, 0px)); translate: -50% 160%; z-index: 30; background: var(--paper); color: var(--ink); padding: 12px 16px; font: 700 .9rem/1.2 var(--type); border: 2px solid var(--ink); transition: translate .35s cubic-bezier(.3,1.4,.5,1), opacity .25s, visibility .25s; max-width: calc(100% - 32px); opacity: 0; visibility: hidden; }
-.toast.show { translate: -50% 0; opacity: 1; visibility: visible; }
-
-@keyframes draw { to { stroke-dashoffset: 0; } }
-@keyframes spin { to { rotate: 360deg; } }
-@keyframes shimmer { to { background-position: 160px 320px; } }
-@keyframes holo { 0% { background-position: 120% 0; } 100% { background-position: -120% 0; } }
-@keyframes place { from { translate: 0 -18px; scale: 1.04; } to { translate: 0 0; scale: 1; } }
-
-@media (max-width: 880px) {
-  .hero .wrap, .work, .about { grid-template-columns: minmax(0, 1fr); }
-  .hero .wrap { padding-block: 28px 80px; }
-  .work { gap: 56px; }
-  .setlist { max-width: 400px; justify-self: center; width: 100%; }
-  .eras .hint { display: none; }
-  .ln { grid-template-columns: 2.6ch max-content; }
-  .ln .why { grid-column: 2; padding-left: 0; margin-bottom: 4px; white-space: normal; }
-  .ln .why::before { content: "↑"; }
-  .notebook { padding-left: 56px; }
-  .notebook { background: linear-gradient(90deg, transparent 42px, var(--margin) 42px 44px, transparent 44px), repeating-linear-gradient(transparent 0 33px, var(--rule) 33px 34px) 0 6px, var(--paper); }
-  .notebook::before { left: 12px; }
-}
-@media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after { animation-duration: .001s !important; animation-iteration-count: 1 !important; transition-duration: .001s !important; }
-  .draw path, .era[aria-pressed="true"] svg path { stroke-dashoffset: 0; }
-}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.001s!important;animation-iteration-count:1!important;transition-duration:.001s!important}}
 </style>
+<link rel="icon" href="img/pfp.jpg">
 </head>
 <body>
 
-<div class="grain" aria-hidden="true"></div>
-<canvas id="fx" aria-hidden="true"></canvas>
 
-<header class="top">
-  <div class="wrap">
-    <a class="mark" href="#top">qua</a>
-    <div class="eras" role="group" aria-label="Pick a color theme">
-      <span class="pen hint" aria-hidden="true">pick an era →</span>
-      <button type="button" class="era" id="era-sour" data-p="sour" aria-pressed="true"><i style="background:#9d74e0"></i>sour<svg viewBox="0 0 100 40" preserveAspectRatio="none" aria-hidden="true"><path d="M8 22 C 6 8, 90 2, 94 18 S 30 40, 10 30 S 30 6, 60 6"/></svg></button>
-      <button type="button" class="era" id="era-guts" data-p="guts" aria-pressed="false"><i style="background:linear-gradient(135deg,#2b0f4a 50%,#ff2b48 50%)"></i>guts<svg viewBox="0 0 100 40" preserveAspectRatio="none" aria-hidden="true"><path d="M8 22 C 6 8, 90 2, 94 18 S 30 40, 10 30 S 30 6, 60 6"/></svg></button>
-      <button type="button" class="era" id="era-prettysad" data-p="prettysad" aria-pressed="false"><i style="background:#f7cfdb"></i>pretty sad<svg viewBox="0 0 100 40" preserveAspectRatio="none" aria-hidden="true"><path d="M8 22 C 6 8, 90 2, 94 18 S 30 40, 10 30 S 30 6, 60 6"/></svg></button>
-    </div>
-  </div>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+ <symbol id="i-pad" viewBox="0 0 24 24"><path d="M6 7h12a5 5 0 0 1 4.6 7l-1.3 3a2.6 2.6 0 0 1-4.4.6L15 15H9l-1.9 2.6a2.6 2.6 0 0 1-4.4-.6l-1.3-3A5 5 0 0 1 6 7z"/></symbol>
+ <symbol id="i-chat" viewBox="0 0 24 24"><path d="M4 3h16a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H9l-5 4v-4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z"/></symbol>
+ <symbol id="i-layout" viewBox="0 0 24 24"><path d="M3 3h18v6H3zM3 11h8v10H3zM13 11h8v10h-8z"/></symbol>
+</svg>
+
+<div class="intro" id="intro" role="dialog" aria-label="Intro: Qua presents" hidden>
+ <div class="glow" aria-hidden="true"></div>
+ <div class="lb t"></div><div class="lb b"></div>
+ <div class="sc" data-at="0"><img class="intro-pfp" src="img/pfp.webp" alt=""><div class="q" aria-label="QUA"><span>Q</span><span>U</span><span>A</span></div><div class="pres">PRESENTS</div></div>
+ <div class="sc" data-at="2600"><p>Eleven years of <em>scripting.</em></p></div>
+ <div class="sc" data-at="4100"><p><span>Roblox games.</span> <span>Discord bots.</span> <span><em>Game UI.</em></span></p></div>
+ <div class="sc title-card" data-at="6200"><img class="intro-pfp" src="img/pfp.webp" alt=""><div class="q"><span>Q</span><span>U</span><span>A</span></div><small>Scripter &amp; UI designer · since 2015</small></div>
+ <div class="prog" aria-hidden="true"></div>
+ <button type="button" class="skip" id="skip">Skip intro ›</button>
+</div>
+
+<header class="nav">
+ <div class="wrap">
+  <a class="logo" href="#top"><img src="img/pfp.webp" alt="" width="30" height="30">QUA</a>
+  <nav aria-label="Sections"><a href="#services">Services</a><a href="#ui">UI work</a><a href="#code">Code</a><a href="#about">About</a></nav>
+  <a class="btn" href="#contact">Hire me</a>
+ </div>
 </header>
 
 <main id="top">
-  <section class="hero">
-    <div class="wrap">
-      <div>
-        <span class="pen hey">hey, i'm</span>
-        <h1 class="name-shadow"><span class="name">QUA</span></h1>
-        <div class="intro-wrap lift">
-          <div class="intro paper" data-torn="tb">
-            <span class="tape" aria-hidden="true"></span>
-            <p>been scripting for <mark>11 years</mark> now. started in 2015 and never really stopped.</p>
-            <p>i make <mark>discord bots</mark> and <mark>roblox games</mark> in luau, javascript and python. i'm big on stuff actually working, like saves that don't wipe and servers that don't lag when it gets busy.</p>
-            <div class="acts">
-              <button type="button" class="btn" id="copy-hero">Copy my Discord</button>
-              <a class="btn alt" href="#work">What I build</a>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <div class="cd-zone" aria-label="A burned CD labeled qua mix, 2015 to 2026">
-        <div class="cd-wrap">
-          <div class="cd">
-            <div class="cd-text" aria-hidden="true">
-              <b>qua mix ♡</b>
-              <em>vol. 11</em>
-              <span>2015 – 2026</span>
-            </div>
-          </div>
-          <div class="cd-shine" aria-hidden="true"></div>
-        </div>
-        <span class="tape t1" aria-hidden="true"></span>
-        <span class="tape t2" aria-hidden="true"></span>
-        <figure class="polaroid">
-          <span class="tape" aria-hidden="true"></span>
-          <picture>
-            <source srcset="img/avatar.png" media="(prefers-reduced-motion: reduce)">
-            <img src="img/avatar.webp" alt="Qua's Discord avatar" width="268" height="268">
-          </picture>
-          <figcaption>my pfp ♡</figcaption>
-        </figure>
-        <span class="pen note" aria-hidden="true">11 years on repeat</span>
-      </div>
+ <section class="hero">
+  <div class="wrap">
+   <div class="hero-top">
+    <h1>Game systems, Discord bots and <span>UI that feels finished.</span></h1>
+    <div class="hero-side">
+     <p>I'm Qua, a scripter and UI designer. I've been writing code since 2015 in Luau, JavaScript and Python, building both the systems behind a game and the interfaces players actually touch.</p>
+     <div class="acts"><a class="btn" href="#ui">See my UI work</a><button type="button" class="btn ghost" data-copy>Copy my Discord</button></div>
+     <div class="stats"><div><b>11 yrs</b><span>scripting</span></div><div><b>3</b><span>languages</span></div><div><b>2015</b><span>first script</span></div></div>
     </div>
-  </section>
+   </div>
 
-  <section id="work" class="chunk">
-    <div class="wrap">
-      <h2 class="title">What I build</h2>
-      <span class="pen">roblox up top, discord on the bottom</span>
+   <figure class="frame hero-shot"><img class="shot" src="img/lobby.jpg" alt="Simulator lobby in a Roblox Studio playtest with the HUD: currency bars, side menu, active boosts, free gift timer and level bar" width="1127" height="753"></figure>
+  </div>
+ </section>
 
-      <div class="work">
-        <div class="lift">
-          <div class="setlist paper">
-            <svg class="pin" viewBox="0 0 120 40" aria-hidden="true"><g fill="none" stroke="#8d8f99" stroke-width="3.5" stroke-linecap="round"><path d="M14 22 H96"/><path d="M14 30 H100 a8 8 0 0 0 0 -16 H92"/><circle cx="12" cy="26" r="7"/></g><path d="M86 12 h14 v20 h-14 z" fill="#8d8f99"/></svg>
-            <h3>QUA — SETLIST</h3>
-            <div class="sub">things I script</div>
-            <ol>
-              <li class="split">roblox</li>
-              <li>Game systems<small>rounds, shops, quests, inventories</small></li>
-              <li>Combat + abilities<small>hitboxes, cooldowns, checked on the server</small></li>
-              <li>Saving data<small>the most important one honestly</small></li>
-              <li>UI + menus<small>tweened, works on mobile too</small></li>
-              <li>Anti-exploit<small>never trust the client</small></li>
-              <li class="split">discord</li>
-              <li>Moderation bots<small>auto-mod, logs, warns</small></li>
-              <li>Tickets<small>private threads + transcripts</small></li>
-              <li>Economy + levels<small>XP, coins, leaderboards</small></li>
-              <li>Slash commands<small>buttons, menus, modals</small></li>
-              <li>Roblox ↔ Discord<small>webhooks, verification, game alerts</small></li>
-              <li class="encore"><span>Encore: whatever you need</span></li>
-            </ol>
-          </div>
-        </div>
+ <section id="services" style="padding-top:0">
+  <div class="wrap">
+   <h2>What I build</h2>
+   <p class="lead">Full systems, start to finish. Server-checked, saved properly, and with an interface that's clear on PC, mobile and console.</p>
+   <div class="svc">
+    <div>
+     <h3><i><svg><use href="#i-pad"/></svg></i>Roblox games</h3>
+     <ul>
+      <li><b>Game systems</b><span>Rounds, shops, quests, inventories, pets</span></li>
+      <li><b>Combat and abilities</b><span>Hitboxes and cooldowns, checked on the server</span></li>
+      <li><b>Data saving</b><span>Retries, versioned keys, no wiped progress</span></li>
+      <li><b>Anti-exploit</b><span>Rate limits, sanity checks, never trust the client</span></li>
+     </ul>
+    </div>
+    <div>
+     <h3><i><svg><use href="#i-layout"/></svg></i>Game UI</h3>
+     <ul>
+      <li><b>Menus and HUDs</b><span>Shops, inventories, settings, daily rewards</span></li>
+      <li><b>Motion</b><span>TweenService hover, press and open animations</span></li>
+      <li><b>Every device</b><span>Scales with UIScale and constraints, touch-friendly</span></li>
+      <li><b>Wired up</b><span>UI connected to the server, not just a pretty mock</span></li>
+     </ul>
+    </div>
+    <div>
+     <h3><i><svg><use href="#i-chat"/></svg></i>Discord bots</h3>
+     <ul>
+      <li><b>Moderation</b><span>Auto-mod, timeouts, logs, warns</span></li>
+      <li><b>Tickets</b><span>Private threads, staff pings, transcripts</span></li>
+      <li><b>Economy and levels</b><span>XP, coins, leaderboards</span></li>
+      <li><b>Roblox ↔ Discord</b><span>Webhooks, verification, live game alerts</span></li>
+     </ul>
+    </div>
+   </div>
+  </div>
+ </section>
 
-        <div class="binder">
-          <span class="pen binder-hint" aria-hidden="true">more of my code, click the tabs ↓</span>
-          <div class="binder-tabs" role="tablist" aria-label="Code samples" id="code-tabs"></div>
-          <div class="lift">
-            <article class="printout paper" id="code-page" role="tabpanel">
-              <span class="tape" aria-hidden="true"></span>
-              <header><span class="label" id="code-file"></span><span id="code-blurb"></span></header>
-              <div class="lines" id="code-lines"></div>
-              <footer id="code-foot"></footer>
-            </article>
-          </div>
-        </div>
+ <section id="ui" class="show">
+  <div class="wrap">
+   <h2>UI I design and script</h2>
+   <p class="lead">Screens from a simulator UI kit built in Roblox Studio. Every menu here is wired up: the shop buys, items get used, rewards get claimed and settings save.</p>
+   <div class="show-grid">
+    <div class="rail" role="tablist" aria-label="UI examples" id="rail">
+     <button role="tab" aria-selected="true" data-v="shop"><b>Shop</b><span>Boost cards, rarities, live prices</span></button>
+     <button role="tab" aria-selected="false" data-v="pack"><b>Starter pack</b><span>Robux packs and a featured bundle</span></button>
+     <button role="tab" aria-selected="false" data-v="inventory"><b>Inventory</b><span>Sorting, search, use boosts</span></button>
+     <button role="tab" aria-selected="false" data-v="rewards"><b>Daily rewards</b><span>7 day streak on server time</span></button>
+     <button role="tab" aria-selected="false" data-v="settings"><b>Settings</b><span>Saved toggles, applied instantly</span></button>
+     <button role="tab" aria-selected="false" data-v="codes"><b>Codes</b><span>Redeem flow and toasts</span></button>
+     <button role="tab" aria-selected="false" data-v="dc"><b>Discord panel</b><span>Ticket panel for SwitchPoint Sandwiches</span></button>
+    </div>
+    <div>
+     <div class="frame" id="stage"></div>
+     <p class="panel-note" id="note"></p>
+    </div>
+   </div>
+   <div class="bts">
+    <h3>Behind the scenes</h3>
+    <div class="bts-grid">
+     <figure><img src="img/studio-ui.jpg" alt="Roblox Studio with the shop open and a card selected in the Explorer" width="1560" height="784" loading="lazy"><figcaption>The shop in Studio with a card selected. Every card is one ImageButton template cloned into a UIGridLayout at runtime.</figcaption></figure>
+     <figure><img src="img/studio-code.jpg" alt="ShopService open in the Roblox Studio script editor next to the Explorer" width="1560" height="784" loading="lazy"><figcaption>ShopService in the script editor, with the server services, the rate limiter and the UI folders in the Explorer.</figcaption></figure>
+    </div>
+   </div>
+   <p class="credit">Icon art from free Creator Store icon packs. Trees and rocks in the lobby are from a free low poly pack.</p>
+  </div>
+ </section>
 
-<!-- code samples: plain text, " @@ " starts a handwritten margin note -->
-<script type="text/plain" class="sample" data-tab="save system" data-lang="luau" data-file="PlayerData.server.luau" data-blurb="roblox · saving player data" data-foot="players get mad when their stuff disappears. so it retries.">
+ <section id="code">
+  <div class="wrap">
+   <h2>Code I'd hand you</h2>
+   <p class="lead">Real samples with notes on why each line is there. Readable a year later, and safe when the server gets busy.</p>
+   <div class="code-grid">
+    <div class="ctabs" role="tablist" aria-label="Code samples" id="ctabs"></div>
+    <div class="editor" role="tabpanel" id="editor">
+     <div class="ed-h"><span style="display:flex;align-items:center"><span class="dots"><i></i><i></i><i></i></span><b id="ed-file"></b></span><span id="ed-blurb"></span></div>
+     <div class="ed-body" id="ed-body"><div class="lines" id="ed-lines"></div><figure class="ed-media" id="ed-media" hidden><video id="ed-video" muted loop playsinline controls preload="none"></video><figcaption id="ed-cap"></figcaption></figure></div>
+     <div class="ed-f" id="ed-foot"></div>
+    </div>
+   </div>
+  </div>
+ </section>
+
+<script type="text/plain" class="sample" data-video="vid/shop-flow.mp4" data-poster="vid/shop-flow.jpg" data-cap="Recorded in Roblox Studio playtest: a coin purchase goes through, then an Ultra Luck buy gets rejected by the server for not enough gems." data-tab="Shop purchase" data-lang="luau" data-file="ShopService.luau" data-blurb="Roblox · server side of the shop UI" data-foot="The UI only asks. The server decides what things cost and whether you can afford them.">
+local function purchase(player: Player, offerId: unknown): (boolean, string?)
+	if typeof(offerId) ~= "string" or not rateLimit(player, "Purchase", 0.3) then @@ client input is untrusted
+		return false, nil
+	end
+
+	local offer = Items.getOffer(offerId)
+	if not offer then
+		return false, "That item isn't for sale."
+	end
+
+	if offer.Currency == "Robux" then
+		MarketplaceService:PromptProductPurchase(player, offer.ProductId) @@ granted in ProcessReceipt
+		return true, nil
+	end
+
+	local data = DataService.get(player)
+	if not data then
+		return false, "Your data is still loading."
+	end
+	if data[offer.Currency] < offer.Price then @@ price comes from the server's table
+		return false, `Not enough {string.lower(offer.Currency)}!`
+	end
+
+	DataService.increment(player, offer.Currency, -offer.Price)
+	grant(player, offer)
+	return true, offer.Id
+end
+</script>
+<script type="text/plain" class="sample" data-video="vid/items-rewards.mp4" data-poster="vid/items-rewards.jpg" data-cap="Recorded in Roblox Studio playtest: menus opening and closing with the blur and camera push, a boost being used, and the daily reward claimed." data-tab="Panel tweens" data-lang="luau" data-file="Interface.luau" data-blurb="Roblox UI · opening and closing menus" data-foot="One open menu at a time, with blur and a small FOV push so the menu feels like it pops out.">
+function Interface.open(name: string, options: any?)
+	local panel = panels[name]
+	if not panel then
+		return
+	end
+	if current and current ~= name then
+		hide(current) @@ swap menus without stacking them
+	end
+
+	current = name
+	local rest = restPositions[panel]
+	panel.Position = rest + UDim2.fromOffset(0, 60)
+	panel.Visible = true
+	popScale(panel).Scale = 0.7
+	TweenService:Create(popScale(panel), OPEN, { Scale = 1 }):Play() @@ Back easing for the bounce
+	TweenService:Create(panel, OPEN, { Position = rest }):Play()
+	setBackdrop(true)
+
+	for _, callback in openCallbacks[name] or {} do
+		task.spawn(callback, options) @@ shop can open straight to a tab
+	end
+end
+</script>
+<script type="text/plain" class="sample" data-tab="Session lock" data-lang="luau" data-file="DataService.luau" data-blurb="Roblox · loading data without dupes" data-foot="If another server still has your data open, this waits instead of loading an old copy.">
+local function loadFromStore(player: Player)
+	for attempt = 1, MAX_LOAD_ATTEMPTS do
+		local lockedElsewhere = false
+		local ok, saved = pcall(store.UpdateAsync, store, keyFor(player), function(saved)
+			saved = saved or {}
+			local lock = saved.Lock
+			if lock and lock.Job ~= jobId and os.time() - lock.Time < LOCK_TIMEOUT then
+				lockedElsewhere = true @@ stops item duping between servers
+				return nil
+			end
+			saved.Lock = { Job = jobId, Time = os.time() }
+			return saved
+		end)
+
+		if ok and not lockedElsewhere then
+			return saved and saved.Data, true
+		end
+		task.wait(if lockedElsewhere then 5 else attempt * 2)
+	end
+	return nil, false @@ caller kicks instead of handing out blank data
+end
+</script>
+<script type="text/plain" class="sample" data-tab="Save system" data-lang="luau" data-file="PlayerData.server.luau" data-blurb="Roblox · saving player data" data-foot="Players get mad when their stuff disappears, so it retries with backoff.">
 local DataStoreService = game:GetService("DataStoreService")
-local store = DataStoreService:GetDataStore("Players_v3") @@ versioned so i can migrate
+local store = DataStoreService:GetDataStore("Players_v3") @@ versioned so I can migrate
 
 local function save(player)
   for attempt = 1, 3 do @@ 3 tries before giving up
     local ok = pcall(function()
-      store:UpdateAsync(player.UserId, function(old) @@ not SetAsync. no overwrites
+      store:UpdateAsync(player.UserId, function(old) @@ UpdateAsync, no blind overwrites
         return serialize(player, old)
       end)
     end)
@@ -419,13 +425,14 @@ local function save(player)
   warn("save failed:", player.Name)
 end
 
-game.Players.PlayerRemoving:Connect(save) @@ save when they leave
+game.Players.PlayerRemoving:Connect(save)
+game:BindToClose(function() @@ server shutdowns save too
+  for _, p in game.Players:GetPlayers() do task.spawn(save, p) end
+end)
 </script>
-
-<script type="text/plain" class="sample" data-tab="combat check" data-lang="luau" data-file="CombatServer.server.luau" data-blurb="roblox · server-side hit checks" data-foot="if the client could decide damage, exploiters would one-shot everyone.">
+<script type="text/plain" class="sample" data-tab="Combat check" data-lang="luau" data-file="CombatServer.server.luau" data-blurb="Roblox · server-side hit checks" data-foot="If the client could decide damage, exploiters would one-shot everyone.">
 local Players = game:GetService("Players")
-local ReplicatedStorage = game:GetService("ReplicatedStorage")
-local HitRemote = ReplicatedStorage.Remotes.Hit
+local HitRemote = game:GetService("ReplicatedStorage").Remotes.Hit
 
 local COOLDOWN = 0.4
 local MAX_RANGE = 12
@@ -448,68 +455,50 @@ end)
 
 Players.PlayerRemoving:Connect(function(p) lastSwing[p] = nil end) @@ no memory leaks
 </script>
-
-<script type="text/plain" class="sample" data-tab="anti-exploit" data-lang="luau" data-file="AntiExploit.server.luau" data-blurb="roblox · remote spam + speed hack checks" data-foot="catch the cheaters, don't kick the kid with bad wifi.">
--- anti-exploit: rate-limits remotes and catches speed/teleport hacks
+<script type="text/plain" class="sample" data-tab="Anti-exploit" data-lang="luau" data-file="AntiExploit.server.luau" data-blurb="Roblox · remote spam + speed checks" data-foot="Catch the cheaters, don't kick the kid with bad wifi.">
 local Players = game:GetService("Players")
 local RunService = game:GetService("RunService")
 
 local MAX_CALLS = 10 -- per second, per player
 local MAX_SPEED = 32 -- studs/sec sideways (walkspeed 16 + headroom)
-local CHECK_EVERY = 0.5
 local calls, lastPos, strikes = {}, {}, {}
 
 local function flag(player, reason)
   strikes[player] = (strikes[player] or 0) + 1
-  warn(("[anti-exploit] %s: %s (%d)"):format(player.Name, reason, strikes[player]))
   if strikes[player] >= 3 then @@ 3 strikes, lag happens
     player:Kick("unexpected client behavior")
   end
 end
 
--- wrap any RemoteEvent so spammers get cut off
-local function guard(remote, handler)
+local function guard(remote, handler) @@ wrap any RemoteEvent
   remote.OnServerEvent:Connect(function(player, ...)
-    local now = os.clock()
-    local log = calls[player] or {}
+    local now, log = os.clock(), calls[player] or {}
     calls[player] = log
     while log[1] and now - log[1] > 1 do table.remove(log, 1) end
-    if #log >= MAX_CALLS then return flag(player, "remote spam") end @@ max 10 calls a second
+    if #log >= MAX_CALLS then return flag(player, "remote spam") end
     table.insert(log, now)
     handler(player, ...)
   end)
 end
 
-local elapsed = 0
 RunService.Heartbeat:Connect(function(dt)
-  elapsed += dt
-  if elapsed < CHECK_EVERY then return end
   for _, player in Players:GetPlayers() do
     local root = player.Character and player.Character:FindFirstChild("HumanoidRootPart")
-    if root then
-      local prev = lastPos[player]
-      if prev then
-        local moved = root.Position - prev
-        local sideways = Vector3.new(moved.X, 0, moved.Z).Magnitude @@ falling doesn't count
-        if sideways / elapsed > MAX_SPEED then
-          root.CFrame = CFrame.new(prev) @@ rubber-band them back
-          flag(player, "moving too fast")
-        end
+    local prev = lastPos[player]
+    if root and prev then
+      local moved = root.Position - prev
+      if Vector3.new(moved.X, 0, moved.Z).Magnitude / dt > MAX_SPEED then @@ falling doesn't count
+        root.CFrame = CFrame.new(prev) @@ rubber-band them back
+        flag(player, "moving too fast")
       end
-      lastPos[player] = root.Position
     end
+    lastPos[player] = root and root.Position
   end
-  elapsed = 0
-end)
-
-Players.PlayerRemoving:Connect(function(p)
-  calls[p], lastPos[p], strikes[p] = nil, nil, nil @@ clean up when they leave
 end)
 
 return guard
 </script>
-
-<script type="text/plain" class="sample" data-tab="tickets" data-lang="js" data-file="commands/ticket.js" data-blurb="discord.js · /ticket command" data-foot="staff get pinged, nobody else can see it, and the user gets a quiet reply.">
+<script type="text/plain" class="sample" data-tab="Tickets" data-lang="js" data-file="commands/ticket.js" data-blurb="discord.js · /ticket command" data-foot="Staff get pinged, nobody else can see it, and the user gets a quiet reply.">
 // /ticket opens a private thread with the user + staff
 const { SlashCommandBuilder, ChannelType, MessageFlags } = require('discord.js');
 
@@ -532,8 +521,7 @@ module.exports = {
   },
 };
 </script>
-
-<script type="text/plain" class="sample" data-tab="leveling" data-lang="py" data-file="cogs/levels.py" data-blurb="python · discord.py xp system" data-foot="spamming 50 messages gets you the same xp as one. that's the point.">
+<script type="text/plain" class="sample" data-tab="Leveling" data-lang="py" data-file="cogs/levels.py" data-blurb="discord.py · XP system" data-foot="Spamming 50 messages gets you the same XP as one. That's the point.">
 # xp for chatting, with a cooldown so spam doesn't count
 import time
 import discord
@@ -564,8 +552,7 @@ class Levels(commands.Cog):
         if level_for(xp) > level_for(xp - XP_PER_MSG):
             await msg.channel.send(f"{msg.author.mention} hit level {level_for(xp)}!")
 </script>
-
-<script type="text/plain" class="sample" data-tab="moderation" data-lang="py" data-file="cogs/moderation.py" data-blurb="python · /timeout with mod logs" data-foot="every action gets logged so staff can see who did what.">
+<script type="text/plain" class="sample" data-tab="Moderation" data-lang="py" data-file="cogs/moderation.py" data-blurb="discord.py · /timeout with mod logs" data-foot="Every action gets logged so staff can see who did what.">
 # /timeout that checks roles and logs to the mod channel
 from datetime import timedelta
 import discord
@@ -591,431 +578,158 @@ async def timeout(
         embed = discord.Embed(title="timeout", description=f"{member} by {inter.user}\n{reason}", color=0xE8263F)
         await log.send(embed=embed)
 </script>
-      </div>
-    </div>
-  </section>
 
-  <section id="about" class="chunk" style="margin-top:96px">
-    <div class="wrap">
-      <h2 class="title">About me</h2>
-      <span class="pen">the short version</span>
-      <div class="about">
-        <div class="lift">
-          <div class="notebook paper">
-            <p><span class="pen">hi!</span> i'm qua. i wrote my first script back in 2015 and got hooked. these days it's mostly roblox studio and discord bots, plus python when i need it.</p>
-            <p>i'm picky about saves, lag and messy code. if i hand you a script, you should be able to open it a year later and still get what it does.</p>
-            <p>i always have olivia on when i code, so the colors here are from her albums. try the eras up top.</p>
-          </div>
-        </div>
-        <div class="license-wrap lift">
-          <div class="license paper" aria-label="Scripter license: Qua, issued 2015, class Luau, JavaScript and Python, expires never">
-            <div class="lic-top label"><span>Scripter license</span><span>Luau / JS / Py</span></div>
-            <div class="lic-body">
-              <div class="lic-photo"><picture><source srcset="img/avatar.png" media="(prefers-reduced-motion: reduce)"><img src="img/avatar.webp" alt="" width="268" height="268" loading="lazy"></picture></div>
-              <dl>
-                <div><dt>Name</dt><dd>QUA</dd></div>
-                <div><dt>Issued</dt><dd>2015</dd></div>
-                <div><dt>Expires</dt><dd>never</dd></div>
-                <div><dt>Builds</dt><dd>bots + games</dd></div>
-              </dl>
-            </div>
-            <div class="lic-sig">Qua</div>
-          </div>
-          <span class="tape" aria-hidden="true"></span>
-        </div>
-      </div>
+ <section id="about" style="padding-top:0">
+  <div class="wrap about">
+   <div>
+    <h2>About me</h2>
+    <p>I wrote my first script in 2015 and never stopped. These days it's mostly Roblox Studio and Discord bots, with Python when a job needs it.</p>
+    <p>I care about the parts players feel: saves that don't wipe, servers that don't lag when it gets busy, and menus that respond the moment you tap them. If I hand you a script, you should be able to open it a year later and still follow it.</p>
+    <div class="steps">
+     <div><b>Scope</b><span>We agree on what it does, what it looks like and when it's due.</span></div>
+     <div><b>Build</b><span>Systems and UI together, with progress shared as I go.</span></div>
+     <div><b>Test</b><span>Mobile, PC, laggy servers and players trying to break it.</span></div>
+     <div><b>Hand off</b><span>Clean, commented code and a quick walkthrough of how it fits.</span></div>
     </div>
-  </section>
+   </div>
+   <div class="card">
+    <div class="card-top"><picture><source srcset="img/banner.jpg" media="(prefers-reduced-motion: reduce)"><img src="img/banner.webp" alt="" width="480" height="270" loading="lazy"></picture></div>
+    <div class="card-b">
+     <picture><source srcset="img/pfp.jpg" media="(prefers-reduced-motion: reduce)"><img src="img/pfp.webp" alt="Qua's Discord profile picture" width="192" height="192" loading="lazy"></picture>
+     <h3>Qua</h3>
+     <div class="role">Scripter &amp; UI designer</div>
+     <dl>
+      <dt>Scripting since</dt><dd>2015</dd>
+      <dt>Languages</dt><dd>Luau, JavaScript, Python</dd>
+      <dt>Builds</dt><dd>Games, bots, game UI</dd>
+      <dt>Discord</dt><dd>thenaturalorderofallthings</dd>
+     </dl>
+     <div class="chips"><span>Roblox Studio</span><span>TweenService</span><span>DataStores</span><span>discord.js</span><span>discord.py</span></div>
+    </div>
+   </div>
+  </div>
+ </section>
 
-  <section id="contact" class="chunk" style="margin-top:110px">
-    <div class="wrap">
-      <div class="flyer-wrap lift">
-        <div class="flyer paper">
-          <span class="tape a" aria-hidden="true"></span>
-          <span class="tape b" aria-hidden="true"></span>
-          <h2>Need a <span>scripter?</span></h2>
-          <p>got a bot or a game idea? dm me on discord and tell me about it.</p>
-          <div class="handle">
-            <code id="handle">thenaturalorderofallthings</code>
-            <button type="button" class="btn" id="copy-contact">Copy</button>
-          </div>
-          <div class="tabs" id="tabs" aria-label="Tear-off tabs. Each one copies my Discord username"></div>
-        </div>
-      </div>
-    </div>
-  </section>
+ <section id="contact" class="cta">
+  <div class="wrap">
+   <div>
+    <h2>Got a game or a bot in mind?</h2>
+    <p>Message me on Discord with what you're building and when you need it. I'll tell you honestly what it takes.</p>
+   </div>
+   <div class="handle">
+    <small>Discord username</small>
+    <code id="handle">thenaturalorderofallthings</code>
+    <button type="button" class="btn" data-copy>Copy username</button>
+   </div>
+  </div>
+ </section>
 </main>
 
 <footer>
-  <div class="wrap">
-    <span>made by qua, 2026</span>
-    <span>colors stolen from olivia rodrigo's albums</span>
-  </div>
+ <div class="wrap"><span>© 2026 Qua · Scripter &amp; UI designer</span><button type="button" id="replay">Replay intro</button></div>
 </footer>
-
-<a class="np" id="np" href="https://www.youtube.com/results?search_query=olivia+rodrigo+you+seem+pretty+sad+for+a+girl+so+in+love" target="_blank" rel="noopener">
-  <span class="np-disc" aria-hidden="true"></span>
-  <span class="np-txt"><small class="label" id="np-era">now playing · sour era</small><b id="np-title">you seem pretty sad for a girl so in love</b><em>play it on youtube ↗</em></span>
-</a>
-
-<div class="yt-hidden" aria-hidden="true"><div id="yt-player"></div></div>
-
-<div class="sound" id="sound" hidden>
-  <button type="button" class="sound-tab" id="sound-tab" aria-expanded="false" aria-controls="sound-panel">sound</button>
-  <div class="sound-panel paper" id="sound-panel" hidden>
-    <span class="label">sound settings</span>
-    <label class="switch"><input type="checkbox" id="music-on" checked><span>background music</span></label>
-    <label class="vol"><span>volume</span><input type="range" id="music-vol" min="0" max="100" value="40"></label>
-    <p class="pen">it starts the first time you click anywhere. browsers block sound until then.</p>
-  </div>
-</div>
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script>
-(function () {
-  const root = document.documentElement;
-  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const NAME = 'thenaturalorderofallthings';
-  const css = v => getComputedStyle(root).getPropertyValue(v).trim();
+{
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const NAME = 'thenaturalorderofallthings';
+const $ = id => document.getElementById(id);
+const esc = t => String(t).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
 
-  /* ---------- torn paper edges: a different tear every load ---------- */
-  document.querySelectorAll('[data-torn]').forEach(el => {
-    const e = el.dataset.torn, n = 34, j = () => (1 + Math.random() * 6).toFixed(1), pts = [];
-    if (e.includes('t')) for (let i = 0; i <= n; i++) pts.push(`${(i / n * 100).toFixed(2)}% ${j()}px`); else pts.push('0 0', '100% 0');
-    if (e.includes('b')) for (let i = n; i >= 0; i--) pts.push(`${(i / n * 100).toFixed(2)}% calc(100% - ${j()}px)`); else pts.push('100% 100%', '0 100%');
-    el.style.clipPath = `polygon(${pts.join(',')})`;
+const toast = $('toast'); let tt;
+function say(m){ toast.textContent = m; toast.classList.add('show'); clearTimeout(tt); tt = setTimeout(() => toast.classList.remove('show'), 2400); }
+function copy(){
+  const fallback = () => { const r = document.createRange(); r.selectNodeContents($('handle')); const s = getSelection(); s.removeAllRanges(); s.addRange(r); say('Selected. Press Ctrl+C to copy'); };
+  try { navigator.clipboard.writeText(NAME).then(() => say('Copied: ' + NAME), fallback); } catch (e) { fallback(); }
+}
+document.querySelectorAll('[data-copy]').forEach(b => b.addEventListener('click', copy));
+
+const intro = $('intro'), scenes = [...intro.querySelectorAll('.sc')];
+const LEN = 8200; let timers = [];
+function endIntro(){
+  timers.forEach(clearTimeout); timers = [];
+  intro.classList.add('out'); document.body.classList.remove('locked');
+  setTimeout(() => { intro.hidden = true; intro.classList.remove('out', 'run'); scenes.forEach(s => s.classList.remove('on')); }, 900);
+}
+function playIntro(){
+  timers.forEach(clearTimeout); timers = [];
+  intro.hidden = false; intro.classList.remove('out', 'run'); scenes.forEach(s => s.classList.remove('on'));
+  intro.style.setProperty('--len', LEN + 'ms');
+  document.body.classList.add('locked');
+  void intro.offsetWidth; intro.classList.add('run');
+  scenes.forEach((s, i) => {
+    timers.push(setTimeout(() => { scenes.forEach(o => o.classList.remove('on')); s.classList.add('on'); }, +s.dataset.at + 150));
   });
+  timers.push(setTimeout(endIntro, LEN));
+}
+$('skip').addEventListener('click', endIntro);
+intro.addEventListener('click', e => { if (e.target === intro || e.target.closest('.sc')) endIntro(); });
+addEventListener('keydown', e => { if (!intro.hidden && (e.key === 'Escape' || e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); endIntro(); } });
+$('replay').addEventListener('click', () => { scrollTo({ top: 0 }); playIntro(); });
+let seen = false;
+try { seen = sessionStorage.getItem('qua-intro') === '1'; sessionStorage.setItem('qua-intro', '1'); } catch (e) {}
+if (!seen && !reduce && document.visibilityState !== 'hidden') playIntro();
 
-  /* ---------- code binder: samples live in <script type="text/plain" class="sample"> ---------- */
-  const esc = t => t.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
-  const KW = {
-    luau: 'local function end if then else elseif for in do while return not and or nil true false repeat until break continue',
-    js: 'const let var function async await return if else for of new module exports require true false null this',
-    py: 'import from as def async await return if elif else for in not and or None True False class self with try except lambda'
-  };
-  const CM = { luau: '--.*', js: '//.*', py: '#.*' };
-  const STR = /"(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*'|`(?:\\.|[^`\\])*`/.source;
-  function hl(src, lang) {
-    const re = new RegExp('(' + CM[lang] + ')|(' + STR + ')|\\b(' + KW[lang].split(' ').join('|') + ')\\b', 'g');
-    let out = '', last = 0, m;
-    while ((m = re.exec(src))) {
-      out += esc(src.slice(last, m.index)) + '<span class="' + (m[1] ? 'cm' : m[2] ? 'str' : 'kw') + '">' + esc(m[0]) + '</span>';
-      last = re.lastIndex;
-    }
-    return out + esc(src.slice(last));
-  }
-  const samples = [...document.querySelectorAll('script.sample')].map(s => ({
-    tab: s.dataset.tab, lang: s.dataset.lang, file: s.dataset.file, blurb: s.dataset.blurb, foot: s.dataset.foot,
-    lines: s.textContent.replace(/^\r?\n/, '').replace(/\s+$/, '').split(/\r?\n/)
-  }));
-  const codeTabs = document.getElementById('code-tabs'), codePage = document.getElementById('code-page');
-  function showSample(i, animate) {
-    const s = samples[i];
-    codeTabs.querySelectorAll('.ctab').forEach((b, j) => b.setAttribute('aria-selected', String(j === i)));
-    document.getElementById('code-file').textContent = s.file;
-    document.getElementById('code-blurb').textContent = s.blurb;
-    document.getElementById('code-foot').textContent = s.foot;
-    document.getElementById('code-lines').innerHTML = s.lines.map((l, n) => {
-      const parts = l.split(' @@ '), code = parts[0].replace(/\s+$/, ''), note = parts[1];
-      return '<div class="ln' + (note ? ' noted' : '') + '"><span class="no">' + (n + 1) + '</span><code>' + (hl(code, s.lang) || ' ') + '</code>' +
-        (note ? '<span class="why">' + esc(note) + '</span>' : '<span></span>') + '</div>';
-    }).join('');
-    codePage.setAttribute('aria-labelledby', 'ctab-' + i);
-    if (animate && !reduce) { codePage.classList.remove('flip'); void codePage.offsetWidth; codePage.classList.add('flip'); }
-  }
-  samples.forEach((s, i) => {
-    const b = document.createElement('button');
-    b.type = 'button'; b.className = 'ctab'; b.id = 'ctab-' + i; b.setAttribute('role', 'tab');
-    b.innerHTML = '<span class="lang">' + esc(s.lang) + '</span>' + esc(s.tab);
-    b.addEventListener('click', () => showSample(i, true));
-    codeTabs.appendChild(b);
-  });
-  if (samples.length) showSample(0, false);
+const stage = $('stage'), note = $('note');
+const SHOTS = {
+  shop: ['img/shop.jpg', 'Shop UI with boost cards sorted by rarity', 'Cards are built from one shared Items config. The client only sends an offer id and the server checks the price and balance. Prices turn red when you can\'t afford them.'],
+  pack: ['img/starter-pack.jpg', 'Gem packs and a featured starter pack', 'Robux packs go through ProcessReceipt, which stores purchase ids so a retried receipt never grants twice. The banner only shows on the currency tabs.'],
+  inventory: ['img/inventory.jpg', 'Inventory with item details and a use button', 'Sorted by rarity, searchable, with stack counts. Using a boost extends its timer on the server and it shows up top right with a live countdown.'],
+  rewards: ['img/rewards.jpg', 'Daily rewards with a seven day streak', 'Runs on server time with a 48 hour grace window, so changing your clock does nothing. The menu badge lights up when a day is ready.'],
+  settings: ['img/settings.jpg', 'Settings menu with animated toggles', 'Saved to player data and applied right away: sound groups, shadows, notifications and auto boost, which re-uses a boost when it runs out.'],
+  dc: ['img/discord-panel.png', 'SwitchPoint Sandwiches support panel in Discord with four ticket buttons', 'Ticket panel for SwitchPoint Sandwiches. Each button opens a private ticket with staff for that topic, and members can only have one open ticket of each type.', 'fit'],
+  codes: ['img/codes.jpg', 'Codes menu after redeeming a code', 'Codes live in a server table with optional expiry dates. One redeem per player and rate limited. This shot shows the reply you get for a code you already used.']
+};
+function show(v){
+  const shot = SHOTS[v];
+  stage.innerHTML = `<img class="shot${shot[3] ? ' ' + shot[3] : ''}" src="${shot[0]}" alt="${esc(shot[1])}">`;
+  note.textContent = shot[2];
+}
+Object.values(SHOTS).forEach(x => { const im = new Image(); im.src = x[0]; });
+const railBtns = [...$('rail').children];
+railBtns.forEach(b => b.addEventListener('click', () => { railBtns.forEach(o => o.setAttribute('aria-selected', String(o === b))); show(b.dataset.v); }));
+$('rail').addEventListener('keydown', e => { const i = railBtns.findIndex(b => b.getAttribute('aria-selected') === 'true'); const d = e.key === 'ArrowDown' || e.key === 'ArrowRight' ? 1 : e.key === 'ArrowUp' || e.key === 'ArrowLeft' ? -1 : 0; if (!d) return; e.preventDefault(); const n = railBtns[(i + d + railBtns.length) % railBtns.length]; n.click(); n.focus(); n.scrollIntoView({ block: 'nearest', inline: 'nearest' }); });
+show('shop');
 
-  /* ---------- glitter for the name, regenerated per era ---------- */
-  function glitter() {
-    const c = document.createElement('canvas'); c.width = c.height = 160;
-    const g = c.getContext('2d');
-    g.fillStyle = css('--accent'); g.fillRect(0, 0, 160, 160);
-    const tones = ['#ffffff', css('--accent-2'), css('--accent'), '#000000'];
-    for (let i = 0; i < 1600; i++) {
-      g.globalAlpha = .15 + Math.random() * .85;
-      g.fillStyle = tones[i % 4 === 3 && Math.random() < .6 ? 2 : i % 4];
-      const s = .6 + Math.random() * 2.2;
-      g.fillRect(Math.random() * 160, Math.random() * 160, s, s);
-    }
-    try { root.style.setProperty('--glitter', `url(${c.toDataURL()})`); root.classList.add('has-glitter'); } catch (e) {}
+const KW = {
+  luau: 'local function end if then else elseif for in do while return not and or nil true false repeat until break continue',
+  js: 'const let var function async await return if else for of new module exports require true false null this',
+  py: 'import from as def async await return if elif else for in not and or None True False class self with try except lambda'
+};
+const CM = { luau: '--.*', js: '//.*', py: '#.*' };
+const STR = /"(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*'|`(?:\\.|[^`\\])*`/.source;
+function hl(src, lang){
+  const re = new RegExp('(' + CM[lang] + ')|(' + STR + ')|\\b(' + KW[lang].split(' ').join('|') + ')\\b|\\b(\\d+(?:\\.\\d+)?)\\b', 'g');
+  let out = '', last = 0, m;
+  while ((m = re.exec(src))) { out += esc(src.slice(last, m.index)) + '<span class="' + (m[1] ? 'cm' : m[2] ? 'str' : m[3] ? 'kw' : 'num') + '">' + esc(m[0]) + '</span>'; last = re.lastIndex; }
+  return out + esc(src.slice(last));
+}
+const samples = [...document.querySelectorAll('script.sample')].map(s => ({ tab: s.dataset.tab, lang: s.dataset.lang, file: s.dataset.file, blurb: s.dataset.blurb, foot: s.dataset.foot, video: s.dataset.video, poster: s.dataset.poster, cap: s.dataset.cap, lines: s.textContent.replace(/^\r?\n/, '').replace(/\s+$/, '').split(/\r?\n/) }));
+const ctabs = $('ctabs');
+function showSample(i){
+  const s = samples[i];
+  [...ctabs.children].forEach((b, j) => b.setAttribute('aria-selected', String(j === i)));
+  $('ed-file').textContent = s.file; $('ed-blurb').textContent = s.blurb; $('ed-foot').textContent = s.foot;
+  $('ed-lines').innerHTML = s.lines.map((l, n) => { const p = l.split(' @@ '), code = p[0].replace(/\s+$/, ''), why = p[1];
+    return `<div class="ln${why ? ' noted' : ''}"><span class="no">${n + 1}</span><code>${hl(code, s.lang) || ' '}</code>${why ? `<span class="why">${esc(why)}</span>` : '<span></span>'}</div>`; }).join('');
+  const media = $('ed-media'), video = $('ed-video');
+  $('ed-body').classList.toggle('has-media', !!s.video);
+  media.hidden = !s.video;
+  if (s.video) {
+    if (video.getAttribute('src') !== s.video) { video.poster = s.poster || ''; video.src = s.video; }
+    $('ed-cap').textContent = s.cap || '';
+    if (!reduce) video.play().catch(() => {});
+  } else {
+    video.pause();
   }
-
-  /* ---------- eras ---------- */
-  const eras = document.querySelectorAll('.era');
-  const NP = {
-    sour: { title: 'SOUR', url: 'https://www.youtube.com/watch?v=hM2U8cb8lhI&list=PLHwvDXmNUa93H0TFpFvKK1wD3WupLzcHd' },
-    guts: { title: 'GUTS', url: 'https://www.youtube.com/watch?v=n2BnbpjpRdo&list=PLDr-FOmzEgAgbeig370AmhYySj1UtBKjx' },
-    prettysad: { title: 'you seem pretty sad for a girl so in love', url: 'https://www.youtube.com/watch?v=y_KdWNd7O88&list=PLi5o_VS7lQhJJhjg5OvpotOmk4VwgchXP&index=1' }
-  };
-  for (const k in NP) NP[k].list = new URL(NP[k].url).searchParams.get('list');
-
-  /* ---------- background music (hidden YouTube player) ---------- */
-  // only runs where YouTube is allowed: localhost or a real host (claude.ai blocks it)
-  const host = location.hostname;
-  const canEmbed = !!window.QUA_EMBED || /^(localhost|127\.0\.0\.1)$/.test(host) || /(github\.io|netlify\.app|vercel\.app|pages\.dev)$/.test(host);
-  let firstEra = true, era = 'sour', player = null, ready = false, playing = false, musicOn = true, vol = 40;
-  try { musicOn = localStorage.getItem('qua-music') !== 'off'; vol = Number(localStorage.getItem('qua-vol') || 40); } catch (e) {}
-  const np = document.getElementById('np'), npEm = np.querySelector('em');
-  const tog = document.getElementById('music-on'), volEl = document.getElementById('music-vol');
-  const soundTab = document.getElementById('sound-tab'), soundPanel = document.getElementById('sound-panel');
-  tog.checked = musicOn; volEl.value = vol;
-
-  function status() {
-    np.classList.toggle('playing', playing);
-    if (!canEmbed) { npEm.textContent = 'play it on youtube ↗'; return; }
-    const muted = ready && player.isMuted && player.isMuted();
-    npEm.textContent = !musicOn ? 'music is off · click to turn on' : playing && muted ? 'click anywhere to unmute ♪' : playing ? 'playing in the background ♪' : 'click anywhere to start ♪';
-  }
-  // every theme switch fades out, throws the old player away and builds a fresh one that only
-  // knows the new album, so the previous album can never keep playing
-  let fadeTimer = null, switching = false, switchId = 0, switchGuard = null, apiReady = false, fadeIn = false, heard = false;
-  function fadeTo(target, ms, done) {
-    clearInterval(fadeTimer);
-    if (!ready) { if (done) done(); return; }
-    const from = player.getVolume(), steps = Math.max(1, Math.round(ms / 40));
-    let i = 0;
-    fadeTimer = setInterval(() => {
-      i++; try { player.setVolume(Math.round(from + (target - from) * i / steps)); } catch (e) {}
-      if (i >= steps) { clearInterval(fadeTimer); if (done) done(); }
-    }, 40);
-  }
-  function endSwitch() { switching = false; clearTimeout(switchGuard); }
-  function start() {
-    if (!ready || !musicOn || switching) return;
-    player.unMute(); player.setVolume(vol);
-    const st = player.getPlayerState();
-    if (st !== 1 && st !== 3) player.playVideo(); // don't re-trigger while playing or buffering
-  }
-  function setMusic(on) {
-    musicOn = on; tog.checked = on;
-    try { localStorage.setItem('qua-music', on ? 'on' : 'off'); } catch (e) {}
-    if (ready) {
-      clearInterval(fadeTimer); endSwitch(); fadeIn = false; player.setVolume(vol);
-      if (on) start(); else player.pauseVideo();
-    }
-    status();
-  }
-  function createPlayer(p) {
-    clearInterval(fadeTimer);
-    if (player && player.destroy) { try { player.destroy(); } catch (e) {} }
-    ready = false; playing = false; player = null;
-    document.querySelector('.yt-hidden').innerHTML = '<div id="yt-player"></div>';
-    const myEra = p;
-    player = new YT.Player('yt-player', {
-      width: 200, height: 200,
-      playerVars: { listType: 'playlist', list: NP[p].list, autoplay: musicOn ? 1 : 0, controls: 0, playsinline: 1, loop: 1 },
-      events: {
-        onReady: () => {
-          if (myEra !== era) return; // a newer theme already replaced this player
-          ready = true;
-          player.setVolume(fadeIn ? 0 : vol);
-          if (heard) player.unMute();
-          if (musicOn) player.playVideo();
-          status();
-        },
-        onStateChange: e => {
-          if (myEra !== era) return;
-          if (e.data === 1) {
-            if (fadeIn) { fadeIn = false; player.setVolume(0); fadeTo(vol, 700); }
-            endSwitch();
-          }
-          if (switching) return; // still loading the new album
-          playing = e.data === 1 || e.data === 3; status(); // 3 = buffering, still "playing"
-        }
-      }
-    });
-  }
-  function loadEra(p) {
-    if (!apiReady) return; // the player gets built with the current theme once YouTube loads
-    const id = ++switchId;
-    const wasPlaying = musicOn && playing;
-    switching = musicOn;
-    clearTimeout(switchGuard);
-    // safety net: if the new album never starts, give the controls back
-    if (musicOn) switchGuard = setTimeout(() => { endSwitch(); fadeIn = false; if (ready) { player.setVolume(vol); playing = player.getPlayerState() === 1; } status(); }, 8000);
-    const swap = () => { if (id !== switchId) return; fadeIn = wasPlaying; createPlayer(p); };
-    if (wasPlaying) fadeTo(0, 400, swap); else swap();
-  }
-
-  if (canEmbed) {
-    document.getElementById('sound').hidden = false;
-    window.onYouTubeIframeAPIReady = () => { apiReady = true; createPlayer(era); };
-    const s = document.createElement('script'); s.src = 'https://www.youtube.com/iframe_api'; document.head.appendChild(s);
-    // browsers only allow sound after the first click or key press, so start then
-    // only the FIRST click/key on the page does anything (unmute + start); later clicks leave the music alone
-    const kick = e => {
-      if (heard || !ready) return;
-      heard = true;
-      player.unMute(); player.setVolume(vol);
-      if (!(e.target.closest && e.target.closest('#np, #sound, .era'))) start();
-      status();
-    };
-    ['pointerdown', 'keydown', 'touchstart'].forEach(t => addEventListener(t, kick, { passive: true }));
-    np.addEventListener('click', e => {
-      e.preventDefault();
-      if (!musicOn) setMusic(true); else if (playing) setMusic(false); else start();
-    });
-    tog.addEventListener('change', () => setMusic(tog.checked));
-    volEl.addEventListener('input', () => {
-      vol = Number(volEl.value); if (ready) player.setVolume(vol);
-      try { localStorage.setItem('qua-vol', String(vol)); } catch (e) {}
-    });
-    soundTab.addEventListener('click', () => {
-      const open = soundPanel.hidden;
-      soundPanel.hidden = !open; soundTab.setAttribute('aria-expanded', String(open));
-    });
-  }
-
-  function updateNP(p) {
-    const d = NP[p] || NP.sour, a = np;
-    era = p;
-    a.href = d.url;
-    status();
-    document.getElementById('np-era').textContent = 'now playing · ' + p + ' era';
-    document.getElementById('np-title').textContent = d.title;
-    a.setAttribute('aria-label', 'Listen to ' + d.title + ' by Olivia Rodrigo on YouTube');
-    if (!firstEra) { a.classList.remove('pop'); void a.offsetWidth; a.classList.add('pop'); }
-    firstEra = false;
-  }
-  function setEra(p) {
-    if (p === 'sour') root.removeAttribute('data-palette'); else root.setAttribute('data-palette', p);
-    eras.forEach(b => b.setAttribute('aria-pressed', String(b.dataset.p === p)));
-    try { localStorage.setItem('qua-era', p); } catch (e) {}
-    glitter(); readCol(); updateNP(p); if (reduce) frame(0);
-  }
-  eras.forEach(b => b.addEventListener('click', () => {
-    if (b.dataset.p === era) return; // already on this theme, keep the song going
-    setEra(b.dataset.p); if (canEmbed) loadEra(b.dataset.p);
-  }));
-
-  /* ---------- copy ---------- */
-  const toast = document.getElementById('toast'); let tt;
-  function say(m) { toast.textContent = m; toast.classList.add('show'); clearTimeout(tt); tt = setTimeout(() => toast.classList.remove('show'), 2400); }
-  function copy() {
-    const fallback = () => {
-      const r = document.createRange(); r.selectNodeContents(document.getElementById('handle'));
-      const s = getSelection(); s.removeAllRanges(); s.addRange(r);
-      say('Selected it. Press Ctrl+C to copy');
-    };
-    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(NAME).then(() => say('Copied: ' + NAME), fallback);
-    else fallback();
-  }
-  document.getElementById('copy-hero').addEventListener('click', copy);
-  document.getElementById('copy-contact').addEventListener('click', copy);
-
-  /* ---------- tear-off tabs ---------- */
-  const tabs = document.getElementById('tabs');
-  function buildTabs() {
-    const count = Math.max(4, Math.min(12, Math.floor(tabs.parentElement.clientWidth / 50)));
-    if (tabs.children.length === count) return;
-    tabs.innerHTML = '';
-    for (let i = 0; i < count; i++) {
-      const b = document.createElement('button');
-      b.type = 'button'; b.className = 'tab';
-      b.innerHTML = `discord: <b>${NAME}</b>`;
-      b.setAttribute('aria-label', 'Tear off a tab and copy ' + NAME);
-      b.addEventListener('click', () => {
-        copy(); b.classList.add('gone');
-        if (!tabs.querySelector('.tab:not(.gone)')) setTimeout(() => tabs.querySelectorAll('.tab').forEach(t => t.classList.remove('gone')), 1200);
-      });
-      tabs.appendChild(b);
-    }
-  }
-  buildTabs();
-
-  /* ---------- background: butterflies (sour), bats (guts), falling hearts (pretty sad) ---------- */
-  const cv = document.getElementById('fx'), ctx = cv.getContext('2d');
-  let W = 0, H = 0, col = {};
-  function size() { const d = Math.min(devicePixelRatio || 1, 2); W = innerWidth; H = innerHeight; cv.width = W * d; cv.height = H * d; ctx.setTransform(d, 0, 0, d, 0, 0); }
-  function readCol() { col = { a: css('--accent'), b: css('--accent-2'), ink: css('--wall-ink') }; }
-  size(); readCol();
-  const rnd = (a, b) => a + Math.random() * (b - a);
-  const few = W < 700;
-  const flyers = Array.from({ length: few ? 4 : 7 }, () => ({ x: rnd(0, W), y: rnd(0, H), vx: rnd(-.6, .6), vy: rnd(-.5, .3), s: rnd(.9, 1.5), ph: rnd(0, 6.28), c: Math.random() < .5 ? 'a' : 'b' }));
-  let mx = -999, my = -999;
-  addEventListener('pointermove', e => { mx = e.clientX; my = e.clientY; }, { passive: true });
-
-  function butterfly(f, t) {
-    const flap = .2 + .8 * Math.abs(Math.sin(t * 7 + f.ph));
-    ctx.save(); ctx.translate(f.x, f.y); ctx.rotate(Math.atan2(f.vy, f.vx) + Math.PI / 2); ctx.scale(f.s, f.s);
-    ctx.fillStyle = col[f.c];
-    for (const side of [-1, 1]) {
-      ctx.save(); ctx.scale(side * flap, 1);
-      ctx.beginPath(); ctx.ellipse(8, -5, 9, 7, -.5, 0, 6.28); ctx.fill();
-      ctx.beginPath(); ctx.ellipse(6, 6, 6, 5, .5, 0, 6.28); ctx.fill();
-      ctx.restore();
-    }
-    ctx.fillStyle = col.ink; ctx.fillRect(-1, -8, 2, 16);
-    ctx.restore();
-  }
-  function bat(f, t) {
-    const w = Math.sin(t * 10 + f.ph) * 8;
-    ctx.save(); ctx.translate(f.x, f.y); ctx.scale(f.s, f.s); ctx.fillStyle = col[f.c];
-    ctx.beginPath(); ctx.moveTo(0, -4);
-    ctx.quadraticCurveTo(-8, -6 - w, -18, -2 - w); ctx.quadraticCurveTo(-14, 0, -13, 4);
-    ctx.quadraticCurveTo(-9, 1, -6, 5); ctx.quadraticCurveTo(-3, 2, 0, 6);
-    ctx.quadraticCurveTo(3, 2, 6, 5); ctx.quadraticCurveTo(9, 1, 13, 4);
-    ctx.quadraticCurveTo(14, 0, 18, -2 - w); ctx.quadraticCurveTo(8, -6 - w, 0, -4); ctx.fill();
-    ctx.beginPath(); ctx.arc(0, -2, 3.5, 0, 6.28); ctx.fill();
-    ctx.restore();
-  }
-  // pretty sad era: hearts drifting down like petals off a swing
-  function heart(f, t) {
-    ctx.save(); ctx.translate(f.x, f.y); ctx.rotate(Math.sin(t * 1.3 + f.ph) * .35); ctx.scale(f.s * 1.1, f.s * 1.1);
-    ctx.fillStyle = f.c === 'a' ? col.a : '#ffffff';
-    ctx.beginPath(); ctx.moveTo(0, 7);
-    ctx.bezierCurveTo(-13, -2, -7, -13, 0, -5); ctx.bezierCurveTo(7, -13, 13, -2, 0, 7); ctx.fill();
-    ctx.restore();
-  }
-  let last = 0;
-  function frame(ms) {
-    const t = ms / 1000, dt = Math.min((ms - last) / 16.7, 3) || 1; last = ms;
-    const m = root.getAttribute('data-palette') || 'sour';
-    ctx.clearRect(0, 0, W, H);
-    if (m === 'prettysad') {
-      ctx.globalAlpha = .6;
-      for (const f of flyers) {
-        if (!reduce) {
-          f.y += (.35 + f.s * .3) * dt; f.x += Math.sin(t * 1.1 + f.ph) * .5 * dt;
-          if (f.y > H + 30) { f.y = -30; f.x = rnd(0, W); }
-        }
-        heart(f, t);
-      }
-    }
-    else {
-      ctx.globalAlpha = .5;
-      for (const f of flyers) {
-        if (!reduce) {
-          f.vx += rnd(-.05, .05); f.vy += rnd(-.05, .05);
-          const dx = f.x - mx, dy = f.y - my;
-          if (dx * dx + dy * dy < 14400) { f.vx += dx / 300; f.vy += dy / 300; }
-          const sp = Math.hypot(f.vx, f.vy), max = m === 'guts' ? 1.8 : 1.1;
-          if (sp > max) { f.vx *= max / sp; f.vy *= max / sp; }
-          f.x += f.vx * dt; f.y += f.vy * dt;
-          if (f.x < -30) f.x = W + 30; else if (f.x > W + 30) f.x = -30;
-          if (f.y < -30) f.y = H + 30; else if (f.y > H + 30) f.y = -30;
-        }
-        (m === 'guts' ? bat : butterfly)(f, t);
-      }
-    }
-    ctx.globalAlpha = 1;
-    if (!reduce) requestAnimationFrame(frame);
-  }
-  addEventListener('resize', () => { size(); buildTabs(); if (reduce) frame(0); });
-
-  let saved = 'sour';
-  try { saved = localStorage.getItem('qua-era') || 'sour'; } catch (e) {}
-  setEra(NP[saved] ? saved : 'sour'); // old saved eras (like midnight) fall back to sour
-  requestAnimationFrame(frame);
-})();
+}
+ctabs.innerHTML = samples.map((s, i) => `<button type="button" role="tab" class="ctab" aria-selected="${i === 0}"><i>${esc(s.lang)}</i>${esc(s.tab)}${s.video ? '<span class="rec" title="Has a recorded clip"></span>' : ''}</button>`).join('');
+[...ctabs.children].forEach((b, i) => b.addEventListener('click', () => showSample(i)));
+if (samples.length) showSample(0);
+}
 </script>
+
 </body>
 </html>
